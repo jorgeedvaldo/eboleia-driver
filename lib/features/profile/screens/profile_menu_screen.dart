@@ -1,4 +1,5 @@
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
@@ -40,7 +41,7 @@ class _ProfileMenuScreenState extends State<ProfileMenuScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: Theme.of(context).primaryColor,
+    return Scaffold(backgroundColor: Get.isDarkMode ? AppColors.darkSurface : AppColors.secondary,
       body: Column(children: [
         const ProfileLevelWidgetWidget(),
         const SizedBox(height: 25),

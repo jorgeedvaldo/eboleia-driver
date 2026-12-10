@@ -21,6 +21,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/splash_control
 import 'package:ride_sharing_user_app/helper/di_container.dart' as di;
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/localization/messages.dart';
+import 'package:ride_sharing_user_app/core/animations/splash_animation.dart';
 import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/theme/dark_theme.dart';
 import 'package:ride_sharing_user_app/theme/light_theme.dart';
@@ -96,7 +97,10 @@ class MyApp extends StatelessWidget {
       );
       return GetBuilder<LocalizationController>(builder: (localizeController) {
         return GetBuilder<SplashController>(builder: (configController) {
-          return (GetPlatform.isWeb && configController.config == null) ? const SizedBox() : GetMaterialApp(
+          // On web the configuration is loaded before the app is built: show the brand splash meanwhile.
+          return (GetPlatform.isWeb && configController.config == null) ? const Directionality(
+            textDirection: TextDirection.ltr, child: SplashAnimation(),
+          ) : GetMaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
             navigatorKey: Get.key,

@@ -1,7 +1,4 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:ride_sharing_user_app/common_widgets/confirmation_bottomsheet_widget.dart';
@@ -15,6 +12,13 @@ import 'package:ride_sharing_user_app/features/profile/controllers/profile_contr
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/loader_widget.dart';
+import 'package:ride_sharing_user_app/core/constants/app_assets.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_typography.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_availability_switch.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_card.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_icon.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_status_badge.dart';
 
 class ProfileStatusCardWidget extends StatefulWidget {
   final ProfileController profileController;
@@ -42,166 +46,99 @@ class _ProfileStatusCardWidgetState extends State<ProfileStatusCardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final profileInfo = widget.profileController.profileInfo;
+    if (profileInfo == null || profileInfo.firstName == null) return const SizedBox();
+    final bool isOnline = widget.profileController.isOnline == "1";
+    final bool isVerified = profileInfo.isVerified ?? false;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault),
-          border: Border.all(width: .5, color: Theme.of(context).hintColor.withValues(alpha: 0.4)),
-        ),
-        child:widget.profileController.profileInfo != null && widget.profileController.profileInfo!.firstName != null ?
-        Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSize),
-          child: Row(children: [
-            SizedBox(child: ClipRRect(
-              borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-              child: ImageWidget(width: 40,height: 40,
-                image: '${Get.find<SplashController>().config!.imageBaseUrl!.profileImage}/${widget.profileController.profileInfo!.profileImage}',
+      child: AppCard(
+        tone: AppCardTone.floating,
+        padding: const EdgeInsets.all(Dimensions.paddingSize),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Stack(clipBehavior: Clip.none, children: [
+              ClipOval(child: ImageWidget(width: 48, height: 48,
+                image: '${Get.find<SplashController>().config!.imageBaseUrl!.profileImage}/${profileInfo.profileImage}',
+              )),
+              PositionedDirectional(end: -2, bottom: -2,
+                child: AppAvailabilityIndicator(isOnline: isOnline, onlineLabel: '', offlineLabel: ''),
               ),
-            )),
-            const SizedBox(width: Dimensions.paddingSizeDefault),
+            ]),
+            const SizedBox(width: Dimensions.paddingSize),
 
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('greeting_hello'.tr, style: AppTypography.caption.copyWith(color: Theme.of(context).hintColor)),
               Row(children: [
                 Flexible(
                   child: Text(
-                    '${widget.profileController.profileInfo?.firstName ?? ''}  ${widget.profileController.profileInfo?.lastName ?? ''}',
-                    maxLines: 1,overflow: TextOverflow.ellipsis,
-                    style: textBold.copyWith(
-                      color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: Dimensions.fontSizeLarge,
-                    ),
+                    '${profileInfo.firstName ?? ''} ${profileInfo.lastName ?? ''}'.trim(),
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: AppTypography.subtitle.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color),
                   ),
                 ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                 if(widget.profileController.isCashInHandHoldAccount)...[
                   JustTheTooltip(
-                    backgroundColor: Get.isDarkMode ?
-                    Theme.of(context).primaryColor :
-                    Theme.of(context).textTheme.bodyMedium!.color,
+                    backgroundColor: AppColors.secondary,
                     controller: tooltipController,
                     preferredDirection: AxisDirection.down,
                     tailLength: 10,
                     tailBaseWidth: 20,
                     content: Container(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                      child: Text(
-                        'on_hold'.tr,
-                        style: textRegular.copyWith(
-                          color: Colors.white, fontSize: Dimensions.fontSizeDefault,
-                        ),
-                      ),
+                      child: Text('on_hold'.tr, style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault)),
                     ),
                     child: Container(
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Theme.of(context).colorScheme.error
-                      ),
-                      padding: EdgeInsets.all(Dimensions.paddingSizeThree),
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).colorScheme.error),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeThree),
                       child: Icon(Icons.block, color: Theme.of(context).cardColor, size: Dimensions.paddingSizeSmall),
                     ),
                   ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall)
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall)
                 ],
 
-
                 JustTheTooltip(
-                  backgroundColor: Get.isDarkMode ?
-                  Theme.of(context).primaryColor :
-                  Theme.of(context).textTheme.bodyMedium!.color,
+                  backgroundColor: AppColors.secondary,
                   controller: faceTooltipController,
                   preferredDirection: AxisDirection.down,
                   tailLength: 10,
                   tailBaseWidth: 20,
                   content: Container(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Text(
-                      (widget.profileController.profileInfo?.isVerified ?? false) ?
-                      'verified'.tr : 'unverified'.tr,
-                      style: textRegular.copyWith(
-                        color: Colors.white, fontSize: Dimensions.fontSizeDefault,
-                      ),
+                    child: Text(isVerified ? 'verified'.tr : 'unverified'.tr,
+                      style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
                     ),
                   ),
-                  child: Image.asset(
-                    (widget.profileController.profileInfo?.isVerified ?? false) ?
-                    Images.faceVerifiedIcon : Images.nonVerificationIcon,
-                    height: 14, width: 14,
+                  child: AppIcon(isVerified ? AppIcons.shieldCheck : AppIcons.warning,
+                    color: isVerified ? AppColors.success : AppColors.warning, dimension: 16,
+                    semanticLabel: isVerified ? 'verified'.tr : 'unverified'.tr,
                   ),
-                )
+                ),
               ]),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-              if(Get.find<SplashController>().config!.levelStatus!)
-              Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withValues(alpha: .10),
-                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 2.0, horizontal: Dimensions.paddingSizeExtraSmall,
-                  ),
-                  child: Text(
-                    widget.profileController.profileInfo!.level != null ? widget.profileController.profileInfo!.level!.name!: '',
-                    style: textRegular.copyWith(color: Theme.of(context).primaryColor),
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
+              if((Get.find<SplashController>().config!.levelStatus ?? false) && profileInfo.level?.name != null) ...[
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                AppStatusBadge(label: profileInfo.level!.name!, status: AppStatus.brand, showDot: false),
+              ],
             ])),
-
-            // Grows with the system font so the online/offline label never spills out of the track.
-            // The switch is only 30 dp tall: the padding around it is tappable too, so the hit area is 48 dp.
-            Semantics(
-              toggled: widget.profileController.isOnline == "1",
-              label: widget.profileController.isOnline == "1" ? 'online'.tr : 'offline'.tr,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _onToggle(widget.profileController.isOnline != "1"),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: (Dimensions.minTapTarget - Dimensions.scaled(30)).clamp(0, Dimensions.minTapTarget) / 2),
-                  child: FlutterSwitch(
-                    width: _switchWidth(context),
-                    height: Dimensions.scaled(30),
-                    valueFontSize: Dimensions.fontSizeDefault,
-                    toggleSize: Dimensions.scaled(28),
-                    value: widget.profileController.isOnline == "1",
-                    borderRadius: 30.0,
-                    padding: 3,
-                    activeColor: Theme.of(context).primaryColor.withValues(alpha: .1),
-                    toggleBorder: Border.all(width: 5, color: Colors.white.withValues(alpha: .75)),
-                    activeText: 'online'.tr,
-                    inactiveText: 'offline'.tr,
-                    activeTextColor: Theme.of(context).primaryColor,
-                    showOnOff: true,
-                    activeTextFontWeight: FontWeight.w700,
-                    toggleColor: Colors.green,
-                    onToggle: _onToggle,
-                  ),
-                ),
-              ),
-            ),
           ]),
-        ) :
-        const SizedBox(),
+          const SizedBox(height: Dimensions.paddingSize),
+
+          // Availability: the most visible control of the home screen.
+          AppAvailabilitySwitch(
+            isOnline: isOnline,
+            onChanged: _onToggle,
+            onlineTitle: 'you_are_online'.tr,
+            offlineTitle: 'you_are_offline'.tr,
+            onlineSubtitle: 'online_receiving_trips_hint'.tr,
+            offlineSubtitle: 'offline_go_online_hint'.tr,
+          ),
+        ]),
       ),
     );
-  }
-
-  /// Wide enough for the longer of the "Online" / "Offline" labels at the current font size and
-  /// language (the label was clipped to "Offli" at a large system font), never narrower than before.
-  double _switchWidth(BuildContext context) {
-    final double toggleSize = Dimensions.scaled(28);
-    final TextStyle style = DefaultTextStyle.of(context).style.copyWith(fontSize: Dimensions.fontSizeDefault, fontWeight: FontWeight.w900);
-    double labelWidth(String label) => (TextPainter(
-      text: TextSpan(text: label, style: style), maxLines: 1,
-      textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context),
-    )..layout()).width;
-    // FlutterSwitch gives the label (width - toggleSize) minus 4 px padding on each side.
-    final double needed = max(labelWidth('online'.tr), labelWidth('offline'.tr)) + toggleSize + 8 + 4;
-    return max(Dimensions.scaled(90), needed);
   }
 
   Future<void> _onToggle(bool val) async {

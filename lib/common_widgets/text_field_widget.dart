@@ -1,3 +1,4 @@
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -47,7 +48,7 @@ class TextFieldWidget extends StatefulWidget {
         this.capitalization = TextCapitalization.none,
         this.isPassword = false,
         this.isAmount = false,
-        this.borderRadius=50,
+        this.borderRadius = AppRadius.field,
         this.showBorder = false,
         this.prefixHeight = 50,
         this.countryDialCode,
@@ -92,29 +93,34 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder? 0.5 : 0.5,
-              color: Theme.of(context).hintColor.withValues(alpha: 0.5)),
+          borderSide: BorderSide(width: 1, color: Theme.of(context).dividerColor),
         ),
 
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder? 0.5 : 0.5,
-              color: Theme.of(context).hintColor.withValues(alpha: 0.5)),
+          borderSide: BorderSide(width: 1, color: Theme.of(context).dividerColor),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder? 0.5 : 0.5,
-              color: Theme.of(context).primaryColor),
+          borderSide: BorderSide(width: 1.5, color: Theme.of(context).primaryColor),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          borderSide: BorderSide(width: 1, color: Theme.of(context).colorScheme.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          borderSide: BorderSide(width: 1.5, color: Theme.of(context).colorScheme.error),
         ),
         hintText: widget.hintText,
         fillColor: Theme.of(context).cardColor,
         hintStyle: textRegular.copyWith(
-            fontSize: Dimensions.fontSizeSmall,
-            color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.5),
+            fontSize: Dimensions.fontSizeDefault,
+            color: Theme.of(context).hintColor,
         ),
         filled: true,
-        contentPadding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: widget.isEnabled?0:Dimensions.paddingSize),
+        contentPadding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: widget.isEnabled ? Dimensions.paddingSizeDefault : Dimensions.paddingSize),
 
         prefixIcon: widget.prefixIcon != null ?
         Container(

@@ -116,6 +116,19 @@ flutter:
     - assets/language/
     - assets/svg/
     - assets/map/
+    - assets/brand/
+    - assets/illustrations/auth/
+    - assets/illustrations/empty/
+    - assets/illustrations/status/
+    - assets/icons/black/auth/
+    - assets/icons/black/communication/
+    - assets/icons/black/driver/
+    - assets/icons/black/location/
+    - assets/icons/black/mobility/
+    - assets/icons/black/navigation/
+    - assets/icons/black/payment/
+    - assets/icons/black/preferences/
+    - assets/icons/black/safety/
     - assets/
 
   fonts:

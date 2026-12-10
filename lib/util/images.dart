@@ -1,6 +1,5 @@
 class Images {
   static const String logo = 'assets/brand/app_icon.png';
-  static const String splashLogo = 'assets/brand/logo_motorista.webp';
   static const String saudi = 'assets/image/saudi.png';
   static const String unitedKingdom = 'assets/image/united_kingdom.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
@@ -56,8 +55,6 @@ class Images {
   static const String umbrella = 'assets/image/umbrala.png';
   static const String rain = 'assets/image/rain_weather.png';
   static const String highRate = 'assets/image/high_rate.png';
-  static const String splashBackgroundOne = 'assets/image/splash_one.png';
-  static const String splashBackgroundTwo = 'assets/image/splash_two.png';
   static const String accNumberIcon = 'assets/image/acc_number_icon.png';
   static const String bankIcon = 'assets/image/bank_icon.png';
   static const String branchNameIcon = 'assets/image/br_name_icon.png';
@@ -197,14 +194,6 @@ class Images {
   static const String languageSetting = 'assets/svg/language_setting.svg';
   static const String navigation = 'assets/svg/navigation.svg';
 
-  static const String homeActive = 'assets/svg/home_active.svg';
-  static const String homeOutline = 'assets/svg/home_outline.svg';
-  static const String activityActive = 'assets/svg/activity_active.svg';
-  static const String activityOutline = 'assets/svg/activity_outline.svg';
-  static const String notificationActive = 'assets/svg/notification_active.svg';
-  static const String notificationOutline = 'assets/svg/notification_outline.svg';
-  static const String moneyActive = 'assets/svg/money_active.svg';
-  static const String moneyOutline = 'assets/svg/money_outline.svg';
   static const String deleteIcon = 'assets/svg/delete_icon.svg';
   static const String referAndEarnGraphics = 'assets/svg/refer_and_earn_graphics.svg';
   static const String otpLoginGraphics = 'assets/svg/otp_login_graphics.svg';

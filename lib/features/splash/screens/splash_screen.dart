@@ -5,7 +5,8 @@ import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/login_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
-import 'package:ride_sharing_user_app/util/images.dart';
+import 'package:ride_sharing_user_app/core/animations/splash_animation.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
 import 'package:ride_sharing_user_app/features/location/controllers/location_controller.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
@@ -20,10 +21,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen> {
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
-  late AnimationController _controller;
-  late Animation<double> _animation;
 
   @override
   void initState() {
@@ -31,10 +30,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if(!GetPlatform.isIOS){
       _checkConnectivity();
     }
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2500));
-    _animation = Tween<double>(begin: 0.0, end: 1.0).animate(_controller);
-    _controller.forward();
-
     Get.find<SplashController>().initSharedData();
     // Cancellation reasons are loaded when the trip map opens (TripController.loadCancellationReasonsIfNeeded).
     Get.find<AuthController>().remainingTime();
@@ -52,7 +47,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void dispose() {
     _onConnectivityChanged?.cancel();
-    _controller.dispose();// you
     super.dispose();
   }
 
@@ -84,53 +78,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.primary,
       body: GetBuilder<RideController>(builder: (rideController) {
         return GetBuilder<ProfileController>(builder: (profileController) {
           return GetBuilder<LocationController>(builder: (locationController) {
             return Stack(children: [
-              Container(
-                decoration: BoxDecoration(color: Theme.of(context).primaryColorDark),
-                alignment: Alignment.bottomCenter,
-                child: Column(mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end, children: [
-                      AnimatedBuilder(animation: _animation, builder: (context, _) {
-                        final double value = _animation.value;
-                        return Stack(alignment: AlignmentDirectional.bottomCenter, children: [
-                        Container(transform: Matrix4.translationValues(
-                            0, 320 - (320 * value),
-                            0),
-                          child: Column(children: [
-                            Opacity(opacity: value,
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.only(
-                                  start: 120 - (120 * value),
-                                ),
-                                child: Image.asset(Images.splashLogo, width: 160),
-                              ),
-                            ),
-                            const SizedBox(height: 50),
-
-                            Image.asset(
-                              Images.splashBackgroundOne, width: Get.width,
-                              height: Get.height / 2,
-                              fit: BoxFit.cover,
-                            ),
-                          ]),
-                        ),
-
-                        Container(
-                          transform: Matrix4.translationValues(0, 20, 0),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: (70 * value),
-                            ),
-                            child: Image.asset(Images.splashBackgroundTwo, width: Get.size.width),
-                          ),
-                        )
-                      ]);
-                      }),
-                    ]),
-              ),
+              // Animated brand splash; navigation is triggered by the initialisation above.
+              const Positioned.fill(child: SplashAnimation()),
 
               GetBuilder<SplashController>(builder: (splashController) {
                 if (!splashController.hasError) return const SizedBox();
@@ -138,6 +92,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   left: 0, right: 0, bottom: Dimensions.paddingSizeExtraLarge,
                   child: SafeArea(child: Center(child: ButtonWidget(
                     width: 160,
+                    backgroundColor: AppColors.secondary,
                     buttonText: 'retry'.tr,
                     onPressed: () {
                       splashController.setHasError(false);

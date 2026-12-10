@@ -1,3 +1,8 @@
+import 'package:ride_sharing_user_app/core/constants/app_assets.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_typography.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_icon.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_status_badge.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -181,11 +186,12 @@ class CustomerRideRequestCardWidget extends StatelessWidget {
                       'bid'.tr :
                       'reject'.tr,
                       transparent: true,
-                      borderWidth: 1,
-                      showBorder: _isShowBidButton(rideRequest) ? true : false,
-                      radius: Dimensions.paddingSizeSmall, height: Dimensions.driverActionButtonHeight,
-                      borderColor: Theme.of(Get.context!).primaryColor,
-                      backgroundColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
+                      borderWidth: 1.5,
+                      showBorder: true,
+                      icon: _isShowBidButton(rideRequest) ? null : Icons.close_rounded,
+                      radius: Dimensions.radiusDefault, height: Dimensions.driverActionButtonHeight,
+                      borderColor: _isShowBidButton(rideRequest) ? Theme.of(Get.context!).primaryColor : Theme.of(context).colorScheme.error,
+                      backgroundColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error.withValues(alpha: 0.08),
                       textColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error,
                       onPressed: (){
                         if(_isShowBidButton(rideRequest)){
@@ -215,11 +221,13 @@ class CustomerRideRequestCardWidget extends StatelessWidget {
                         }
                       },
                     )),
-                    const SizedBox(width : Dimensions.paddingSizeLarge),
+                    const SizedBox(width : Dimensions.paddingSizeSmall),
 
                     Expanded(child:  ButtonWidget(
                       buttonText: 'accept'.tr,
-                      radius: Dimensions.paddingSizeSmall, height: Dimensions.driverActionButtonHeight,
+                      icon: Icons.check_rounded,
+                      backgroundColor: AppColors.success,
+                      radius: Dimensions.radiusDefault, height: Dimensions.driverActionButtonHeight,
                       onPressed: () async{
                         rideController.tripAcceptOrRejected(
                           tripId: rideRequest.id!,
@@ -344,11 +352,12 @@ class CustomerRideRequestCardWidget extends StatelessWidget {
                         buttonText: _isShowBidButton(rideRequest)  ?
                         'bid'.tr : 'reject'.tr,
                         transparent: true,
-                        borderWidth: 1,
-                        showBorder: _isShowBidButton(rideRequest) ? true : false,
-                        radius: Dimensions.paddingSizeSmall, height: Dimensions.driverActionButtonHeight,
-                        borderColor: Theme.of(Get.context!).primaryColor,
-                        backgroundColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
+                        borderWidth: 1.5,
+                        showBorder: true,
+                        icon: _isShowBidButton(rideRequest) ? null : Icons.close_rounded,
+                        radius: Dimensions.radiusDefault, height: Dimensions.driverActionButtonHeight,
+                        borderColor: _isShowBidButton(rideRequest) ? Theme.of(Get.context!).primaryColor : Theme.of(context).colorScheme.error,
+                        backgroundColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error.withValues(alpha: 0.08),
                         textColor: _isShowBidButton(rideRequest) ? null : Theme.of(context).colorScheme.error,
                         onPressed: (){
                           if(_isShowBidButton(rideRequest) ){
@@ -388,11 +397,13 @@ class CustomerRideRequestCardWidget extends StatelessWidget {
                           }
                         },
                       )),
-                      const SizedBox(width: Dimensions.paddingSizeLarge),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
 
                       Expanded(child: ButtonWidget(
                         buttonText: 'accept'.tr,
-                        radius: Dimensions.paddingSizeSmall, height: Dimensions.driverActionButtonHeight,
+                        icon: Icons.check_rounded,
+                        backgroundColor: AppColors.success,
+                        radius: Dimensions.radiusDefault, height: Dimensions.driverActionButtonHeight,
                         onPressed: () async{
                           Get.find<RideController>().tripAcceptOrRejected(
                               tripId: rideRequest.id!,
@@ -547,23 +558,11 @@ class _CommonDesignPart extends StatelessWidget {
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Flexible(child: Text(
             'trip_type'.tr,
-            style: textBold, maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: AppTypography.subtitle.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color), maxLines: 1, overflow: TextOverflow.ellipsis,
           )),
           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Dimensions.paddingSizeSmall,
-              vertical: Dimensions.paddingSizeExtraSmall,
-            ),
-            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-            ),
-            child: Text(
-              rideRequest.type!.tr,
-              style: textRegular.copyWith(color: Theme.of(Get.context!).cardColor),
-            ),
-          ),
+          AppStatusBadge(label: rideRequest.type!.tr, status: AppStatus.info, showDot: false),
         ]),
       ),
 
@@ -584,23 +583,29 @@ class _CommonDesignPart extends StatelessWidget {
           ]),
         )
       else
+        // Trip time and distance: large figures, readable at a glance.
         Container(
           decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)
+              color: Theme.of(context).colorScheme.primary,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault)
           ),
-          padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Flexible(child: Row(mainAxisSize: MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
-              Image.asset(Images.circularClockIcon, height: 12, width: 12),
-
-              Flexible(child: Text('${rideRequest.bookings?.firstOrNull?.estimatedTime} ${'min_trip_time'.tr}', style: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall)))
+          padding: const EdgeInsets.all(Dimensions.paddingSize),
+          child: Row(children: [
+            Expanded(child: Row(spacing: Dimensions.paddingSizeSmall, children: [
+              const AppIcon(AppIcons.clock, variant: AppIconVariant.orange, size: AppIconSize.small),
+              Flexible(child: Text.rich(TextSpan(children: [
+                TextSpan(text: '${rideRequest.bookings?.firstOrNull?.estimatedTime}', style: AppTypography.metric.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
+                TextSpan(text: ' ${'min_trip_time'.tr}', style: AppTypography.caption.copyWith(color: Theme.of(context).hintColor)),
+              ]), maxLines: 2, overflow: TextOverflow.ellipsis)),
             ])),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-            Flexible(child: Text('${'distance'.tr}: ${rideRequest.bookings?.firstOrNull?.estimatedDistance?.toStringAsFixed(2)} ${'km'.tr}', style: textRegular.copyWith(
-              color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7), fontSize: Dimensions.fontSizeSmall,
-            ), textAlign: TextAlign.end))
+            Container(width: 1, height: 24, color: Theme.of(context).dividerColor, margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall)),
+            Expanded(child: Row(spacing: Dimensions.paddingSizeSmall, children: [
+              const AppIcon(AppIcons.distance, variant: AppIconVariant.orange, size: AppIconSize.small),
+              Flexible(child: Text.rich(TextSpan(children: [
+                TextSpan(text: '${rideRequest.bookings?.firstOrNull?.estimatedDistance?.toStringAsFixed(2)}', style: AppTypography.metric.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
+                TextSpan(text: ' ${'km'.tr}', style: AppTypography.caption.copyWith(color: Theme.of(context).hintColor)),
+              ]), maxLines: 2, overflow: TextOverflow.ellipsis)),
+            ])),
           ]),
         ),
       const SizedBox(height: Dimensions.paddingSizeSmall),
