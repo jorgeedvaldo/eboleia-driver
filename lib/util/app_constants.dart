@@ -4,7 +4,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
   static const String appName = 'Drivemond Driver';
-  static const String baseUrl = 'YOUR_BASE_URL_HERE';
+  static const String baseUrl = 'https://eboleia.com/app';
   static const String polylineMapKey = 'YOUR_MAP_KEY_HERE';
   static const double appVersion = 3.5;    /// Flutter SDK 3.50.1
   static const String configUri = '/api/driver/configuration';
