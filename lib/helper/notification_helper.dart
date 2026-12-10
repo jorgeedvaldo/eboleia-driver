@@ -406,8 +406,8 @@ class NotificationHelper {
 
   static Future<void> showTextNotification(String title, String body, String orderID, String action, FlutterLocalNotificationsPlugin fln) async {
     const AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'hexaride',
-      'hexaride',
+      'hexaride', // channel id: kept, it is referenced by AndroidManifest and existing installs
+      'eBoleia Motorista',
       playSound: true,
       importance: Importance.max,
       priority: Priority.max,
@@ -425,8 +425,8 @@ class NotificationHelper {
       htmlFormatContentTitle: true,
     );
     AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'hexaride',
-      'hexaride',
+      'hexaride', // channel id: kept, it is referenced by AndroidManifest and existing installs
+      'eBoleia Motorista',
       importance: Importance.max,
       styleInformation: bigTextStyleInformation,
       priority: Priority.max,
@@ -465,8 +465,8 @@ class NotificationHelper {
 
     }
     final AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'hexaride',
-      'hexaride',
+      'hexaride', // channel id: kept, it is referenced by AndroidManifest and existing installs
+      'eBoleia Motorista',
       priority: Priority.max,
       importance: Importance.max,
       playSound: true,

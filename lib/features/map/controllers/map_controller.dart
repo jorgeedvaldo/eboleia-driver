@@ -191,9 +191,9 @@ class RiderMapController extends GetxController implements GetxService {
   bool _markerIconsLoaded = false;
 
   Future<void> _loadMarkerIcons() async {
-    _locationMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapLocationIcon, width: 100));
-    _carMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.carIconTop, width: 30));
-    _bikeMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.bike, width: 30));
+    _locationMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapCurrentLocation, width: 64));
+    _carMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapDriverCar, width: 44));
+    _bikeMarkerIcon = BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapDriverBike, width: 44));
     _markerIconsLoaded = true;
   }
 
@@ -491,9 +491,9 @@ class RiderMapController extends GetxController implements GetxService {
     final Map<String, MapInfoWindowData> infoWindows = {};
     List<LatLng> intermediateCoordinates = [];
     int markerId = 0;
-    final BitmapDescriptor fromMarker = _pickupPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.fromIcon, width: 50));
-    final BitmapDescriptor toMarker = _destinationPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.targetLocationIcon, width: 30));
-    final BitmapDescriptor intermediateIcon = _stopPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.ongoingMarkerIcon, width: 30));
+    final BitmapDescriptor fromMarker = _pickupPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapPickup, width: 48));
+    final BitmapDescriptor toMarker = _destinationPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapDestination, width: 48));
+    final BitmapDescriptor intermediateIcon = _stopPinIcon ??= BitmapDescriptor.bytes(await convertAssetToUnit8List(Images.mapStop, width: 40));
 
     final tripDetail = Get.find<RideController>().tripDetail;
     final bool isShared = tripDetail?.type == AppConstants.sharedRequest && (tripDetail?.bookings?.isNotEmpty ?? false);

@@ -31,7 +31,7 @@
 
    <application
        android:requestLegacyExternalStorage="true"
-       android:label="Drivemond Driver"
+       android:label="eBoleia Motorista"
        android:name="${applicationName}"
        android:icon="@mipmap/ic_launcher"
        android:allowBackup="false"
