@@ -68,7 +68,9 @@ class _Item extends StatelessWidget {
             curve: Curves.easeOut,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xxs),
             decoration: BoxDecoration(
-              color: selected ? (theme.brightness == Brightness.dark ? AppColors.darkPrimarySoft : AppColors.primarySoft) : Colors.transparent,
+              color: selected
+                  ? (theme.brightness == Brightness.dark ? AppColors.darkPrimarySoft : AppColors.primarySoft)
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Badge(

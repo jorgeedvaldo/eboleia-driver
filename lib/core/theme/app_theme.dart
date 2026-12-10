@@ -17,28 +17,28 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData get light => _build(
-    brightness: Brightness.light,
-    background: AppColors.background,
-    surface: AppColors.surface,
-    surfaceSecondary: AppColors.backgroundSecondary,
-    text: AppColors.textPrimary,
-    textSecondary: AppColors.textSecondary,
-    border: AppColors.border,
-    primarySoft: AppColors.primarySoft,
-    customColors: CustomThemeColors.light(),
-  );
+        brightness: Brightness.light,
+        background: AppColors.background,
+        surface: AppColors.surface,
+        surfaceSecondary: AppColors.backgroundSecondary,
+        text: AppColors.textPrimary,
+        textSecondary: AppColors.textSecondary,
+        border: AppColors.border,
+        primarySoft: AppColors.primarySoft,
+        customColors: CustomThemeColors.light(),
+      );
 
   static ThemeData get dark => _build(
-    brightness: Brightness.dark,
-    background: AppColors.darkBackground,
-    surface: AppColors.darkSurface,
-    surfaceSecondary: AppColors.darkSurfaceHigh,
-    text: AppColors.darkTextPrimary,
-    textSecondary: AppColors.darkTextSecondary,
-    border: AppColors.darkBorder,
-    primarySoft: AppColors.darkPrimarySoft,
-    customColors: CustomThemeColors.dark(),
-  );
+        brightness: Brightness.dark,
+        background: AppColors.darkBackground,
+        surface: AppColors.darkSurface,
+        surfaceSecondary: AppColors.darkSurfaceHigh,
+        text: AppColors.darkTextPrimary,
+        textSecondary: AppColors.darkTextSecondary,
+        border: AppColors.darkBorder,
+        primarySoft: AppColors.darkPrimarySoft,
+        customColors: CustomThemeColors.dark(),
+      );
 
   static ThemeData _build({
     required Brightness brightness,
@@ -106,7 +106,6 @@ class AppTheme {
       colorScheme: scheme,
       textTheme: textTheme,
       extensions: <ThemeExtension<dynamic>>[customColors],
-
       appBarTheme: AppBarTheme(
         backgroundColor: background,
         foregroundColor: text,
@@ -116,16 +115,15 @@ class AppTheme {
         titleTextStyle: AppTypography.subtitle.copyWith(color: text),
         iconTheme: IconThemeData(color: text),
       ),
-
       iconTheme: IconThemeData(color: text, size: AppSpacing.iconDefault),
-
-      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(
+      textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
         foregroundColor: AppColors.primary,
         textStyle: AppTypography.button,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.buttonRadius),
       )),
-
-      elevatedButtonTheme: ElevatedButtonThemeData(style: ElevatedButton.styleFrom(
+      elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         disabledBackgroundColor: AppColors.disabled,
@@ -135,15 +133,14 @@ class AppTheme {
         textStyle: AppTypography.button,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.buttonRadius),
       )),
-
-      outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(
+      outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
         foregroundColor: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
         side: const BorderSide(color: AppColors.primary, width: 1.5),
         minimumSize: const Size(AppSpacing.minTapTarget, AppSpacing.buttonHeight),
         textStyle: AppTypography.button,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.buttonRadius),
       )),
-
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
@@ -159,14 +156,12 @@ class AppTheme {
         errorBorder: fieldBorder.copyWith(borderSide: const BorderSide(color: AppColors.error)),
         focusedErrorBorder: fieldBorder.copyWith(borderSide: const BorderSide(color: AppColors.error, width: 1.5)),
       ),
-
       cardTheme: CardThemeData(
         color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.cardRadius, side: BorderSide(color: border)),
       ),
-
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
@@ -174,7 +169,6 @@ class AppTheme {
         showDragHandle: false,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.modalTopRadius),
       ),
-
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
@@ -182,46 +176,39 @@ class AppTheme {
         titleTextStyle: AppTypography.heading3.copyWith(color: text),
         contentTextStyle: AppTypography.bodyRegular.copyWith(color: text),
       ),
-
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.secondary,
         contentTextStyle: AppTypography.bodyRegular.copyWith(color: AppColors.white),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.buttonRadius),
       ),
-
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) => AppColors.white),
-        trackColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected) ? AppColors.primary : AppColors.disabled),
+        trackColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? AppColors.primary : AppColors.disabled),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
-
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected) ? AppColors.primary : Colors.transparent),
+        fillColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? AppColors.primary : Colors.transparent),
         checkColor: WidgetStateProperty.all(AppColors.white),
         side: BorderSide(color: textSecondary, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xs)),
       ),
-
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith((states) =>
-          states.contains(WidgetState.selected) ? AppColors.primary : textSecondary),
+        fillColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? AppColors.primary : textSecondary),
       ),
-
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: AppColors.primary,
         linearTrackColor: primarySoft,
         circularTrackColor: primarySoft,
       ),
-
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         elevation: 2,
       ),
-
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: textSecondary,
@@ -229,7 +216,6 @@ class AppTheme {
         labelStyle: AppTypography.bodyLarge.copyWith(fontWeight: FontWeight.w600),
         unselectedLabelStyle: AppTypography.bodyLarge,
       ),
-
       chipTheme: ChipThemeData(
         backgroundColor: surfaceSecondary,
         selectedColor: primarySoft,
@@ -237,9 +223,7 @@ class AppTheme {
         side: BorderSide(color: border),
         shape: const StadiumBorder(),
       ),
-
       dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
-
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: AppColors.primary,
         selectionColor: AppColors.primary.withValues(alpha: 0.25),

@@ -11,10 +11,13 @@ class AppSheetHandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Container(
-      width: 40, height: 4,
+    return Center(
+        child: Container(
+      width: 40,
+      height: 4,
       margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      decoration: BoxDecoration(color: Theme.of(context).dividerColor, borderRadius: BorderRadius.circular(AppRadius.pill)),
+      decoration:
+          BoxDecoration(color: Theme.of(context).dividerColor, borderRadius: BorderRadius.circular(AppRadius.pill)),
     ));
   }
 }
@@ -37,15 +40,18 @@ Future<T?> showAppBottomSheet<T>({
     shape: const RoundedRectangleBorder(borderRadius: AppRadius.modalTopRadius),
     builder: (context) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(top: false, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const AppSheetHandle(),
-        if (title != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.md),
-            child: Text(title, style: AppTypography.heading3.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
-          ),
-        Flexible(child: builder(context)),
-      ])),
+      child: SafeArea(
+          top: false,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const AppSheetHandle(),
+            if (title != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.md),
+                child: Text(title,
+                    style: AppTypography.heading3.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
+              ),
+            Flexible(child: builder(context)),
+          ])),
     ),
   );
 }
@@ -67,18 +73,27 @@ Future<bool?> showAppConfirmDialog({
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(title, textAlign: TextAlign.center, style: AppTypography.heading3.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
+          Text(title,
+              textAlign: TextAlign.center,
+              style: AppTypography.heading3.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color)),
           if (message != null) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text(message, textAlign: TextAlign.center, style: AppTypography.bodyRegular.copyWith(color: Theme.of(context).hintColor)),
+            Text(message,
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyRegular.copyWith(color: Theme.of(context).hintColor)),
           ],
           const SizedBox(height: AppSpacing.lg),
           Row(children: [
-            Expanded(child: AppButton.outline(label: cancelLabel, outlineColor: AppColors.border, onPressed: () => Navigator.of(context).pop(false))),
+            Expanded(
+                child: AppButton.outline(
+                    label: cancelLabel,
+                    outlineColor: AppColors.border,
+                    onPressed: () => Navigator.of(context).pop(false))),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: destructive
-                ? AppButton.destructive(label: confirmLabel, onPressed: () => Navigator.of(context).pop(true))
-                : AppButton(label: confirmLabel, onPressed: () => Navigator.of(context).pop(true))),
+            Expanded(
+                child: destructive
+                    ? AppButton.destructive(label: confirmLabel, onPressed: () => Navigator.of(context).pop(true))
+                    : AppButton(label: confirmLabel, onPressed: () => Navigator.of(context).pop(true))),
           ]),
         ]),
       ),

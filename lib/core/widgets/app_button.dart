@@ -54,34 +54,79 @@ class AppButton extends StatelessWidget {
     this.outlineColor,
   });
 
-  const AppButton.secondary({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon, this.iconData, this.expanded = true, this.height = AppSpacing.buttonHeight})
-      : variant = AppButtonVariant.secondary, outlineColor = null;
+  const AppButton.secondary(
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.isLoading = false,
+      this.icon,
+      this.iconData,
+      this.expanded = true,
+      this.height = AppSpacing.buttonHeight})
+      : variant = AppButtonVariant.secondary,
+        outlineColor = null;
 
-  const AppButton.outline({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon, this.iconData, this.expanded = true, this.height = AppSpacing.buttonHeight, this.outlineColor})
+  const AppButton.outline(
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.isLoading = false,
+      this.icon,
+      this.iconData,
+      this.expanded = true,
+      this.height = AppSpacing.buttonHeight,
+      this.outlineColor})
       : variant = AppButtonVariant.outline;
 
-  const AppButton.success({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon, this.iconData, this.expanded = true, this.height = AppSpacing.buttonHeight})
-      : variant = AppButtonVariant.success, outlineColor = null;
+  const AppButton.success(
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.isLoading = false,
+      this.icon,
+      this.iconData,
+      this.expanded = true,
+      this.height = AppSpacing.buttonHeight})
+      : variant = AppButtonVariant.success,
+        outlineColor = null;
 
-  const AppButton.destructive({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon, this.iconData, this.expanded = true, this.height = AppSpacing.buttonHeight})
-      : variant = AppButtonVariant.destructive, outlineColor = null;
+  const AppButton.destructive(
+      {super.key,
+      required this.label,
+      required this.onPressed,
+      this.isLoading = false,
+      this.icon,
+      this.iconData,
+      this.expanded = true,
+      this.height = AppSpacing.buttonHeight})
+      : variant = AppButtonVariant.destructive,
+        outlineColor = null;
 
   ({Color background, Color foreground, BorderSide side}) _colors(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final Color text = isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
     if (onPressed == null && !isLoading) {
-      return (background: variant == AppButtonVariant.text ? Colors.transparent : AppColors.disabled,
-        foreground: AppColors.white, side: BorderSide.none);
+      return (
+        background: variant == AppButtonVariant.text ? Colors.transparent : AppColors.disabled,
+        foreground: AppColors.white,
+        side: BorderSide.none
+      );
     }
     switch (variant) {
       case AppButtonVariant.primary:
         return (background: AppColors.primary, foreground: AppColors.onPrimary, side: BorderSide.none);
       case AppButtonVariant.secondary:
-        return (background: isDark ? AppColors.white : AppColors.secondary,
-          foreground: isDark ? AppColors.black : AppColors.white, side: BorderSide.none);
+        return (
+          background: isDark ? AppColors.white : AppColors.secondary,
+          foreground: isDark ? AppColors.black : AppColors.white,
+          side: BorderSide.none
+        );
       case AppButtonVariant.outline:
-        return (background: Colors.transparent, foreground: text,
-          side: BorderSide(color: outlineColor ?? AppColors.primary, width: 1.5));
+        return (
+          background: Colors.transparent,
+          foreground: text,
+          side: BorderSide(color: outlineColor ?? AppColors.primary, width: 1.5)
+        );
       case AppButtonVariant.success:
         return (background: AppColors.success, foreground: AppColors.white, side: BorderSide.none);
       case AppButtonVariant.destructive:
@@ -107,7 +152,8 @@ class AppButton extends StatelessWidget {
               Icon(iconData, color: colors.foreground, size: 20),
               const SizedBox(width: AppSpacing.xs),
             ],
-            Flexible(child: Text(
+            Flexible(
+                child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

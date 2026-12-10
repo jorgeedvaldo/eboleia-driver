@@ -59,8 +59,11 @@ class AppStatusBadge extends StatelessWidget {
           Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
           const SizedBox(width: AppSpacing.xs - 2),
         ],
-        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
-          style: AppTypography.caption.copyWith(color: color, fontWeight: FontWeight.w600))),
+        Flexible(
+            child: Text(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.caption.copyWith(color: color, fontWeight: FontWeight.w600))),
       ]),
     );
   }

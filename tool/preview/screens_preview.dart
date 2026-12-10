@@ -4,7 +4,9 @@
 // Development tool only: it is not part of the app bundle. Build it with
 //   flutter build web -t tool/preview/screens_preview.dart -o build/screens --no-web-resources-cdn
 // and open build/screens/index.html#<screen> (sign_in, otp_login, forgot_password,
-// sign_up, maintenance, help). Append `-dark` for the dark theme.
+// sign_up, maintenance, help, settings, notifications, wallet, trips, dashboard,
+// menu, leaderboard, refer). Screens that need the backend show their empty,
+// loading or offline states. Append `-dark` for the dark theme.
 //
 // The configuration below is a local preview fixture (only the switches these
 // screens read); no API is called and nothing is persisted on a server.
@@ -16,6 +18,14 @@ import 'package:ride_sharing_user_app/features/auth/screens/otp_log_in_screen.da
 import 'package:ride_sharing_user_app/features/auth/screens/sign_in_screen.dart';
 import 'package:ride_sharing_user_app/features/auth/screens/sign_up_screen.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/verification_from_enum.dart';
+import 'package:ride_sharing_user_app/features/setting/screens/setting_screen.dart';
+import 'package:ride_sharing_user_app/features/notification/screens/notification_screen.dart';
+import 'package:ride_sharing_user_app/features/wallet/screens/wallet_screen.dart';
+import 'package:ride_sharing_user_app/features/trip/screens/trip_screen.dart';
+import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
+import 'package:ride_sharing_user_app/features/profile/screens/profile_menu_screen.dart';
+import 'package:ride_sharing_user_app/features/leaderboard/screens/leaderboard_screen.dart';
+import 'package:ride_sharing_user_app/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:ride_sharing_user_app/features/help_and_support/screens/help_and_support_screen.dart';
 import 'package:ride_sharing_user_app/features/maintainance_mode/screens/maintainance_screen.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
@@ -73,6 +83,14 @@ Future<void> main() async {
       'sign_up' => const SignUpScreen(),
       'maintenance' => const MaintenanceScreen(),
       'help' => const HelpAndSupportScreen(),
+      'settings' => const SettingScreen(),
+      'notifications' => const NotificationScreen(),
+      'wallet' => const WalletScreen(),
+      'trips' => const TripHistoryScreen(),
+      'dashboard' => const DashboardScreen(),
+      'menu' => const ProfileMenuScreen(),
+      'leaderboard' => const LeaderboardScreen(),
+      'refer' => const ReferAndEarnScreen(),
       _ => const SignInScreen(),
     },
   ));

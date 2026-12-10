@@ -15,11 +15,14 @@ class AppLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox.square(dimension: size, child: const CircularProgressIndicator(strokeWidth: 3, color: AppColors.primary)),
+    return Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+      SizedBox.square(
+          dimension: size, child: const CircularProgressIndicator(strokeWidth: 3, color: AppColors.primary)),
       if (message != null) ...[
         const SizedBox(height: AppSpacing.sm),
-        Text(message!, textAlign: TextAlign.center, style: AppTypography.bodyRegular.copyWith(color: Theme.of(context).hintColor)),
+        Text(message!,
+            textAlign: TextAlign.center, style: AppTypography.bodyRegular.copyWith(color: Theme.of(context).hintColor)),
       ],
     ]));
   }
@@ -32,7 +35,11 @@ class AppSkeleton extends StatelessWidget {
   final double height;
   final BorderRadius borderRadius;
 
-  const AppSkeleton({super.key, this.width, this.height = 16, this.borderRadius = const BorderRadius.all(Radius.circular(AppRadius.sm))});
+  const AppSkeleton(
+      {super.key,
+      this.width,
+      this.height = 16,
+      this.borderRadius = const BorderRadius.all(Radius.circular(AppRadius.sm))});
 
   const AppSkeleton.card({super.key, this.width, this.height = 96}) : borderRadius = AppRadius.cardRadius;
 
@@ -41,7 +48,8 @@ class AppSkeleton extends StatelessWidget {
     final CustomThemeColors? colors = Theme.of(context).extension<CustomThemeColors>();
     final Color base = colors?.shimmerBaseColor ?? const Color(0xFFEEEEEE);
     final Color highlight = colors?.shimmerHighlightColor ?? const Color(0xFFFAFAFA);
-    final Widget block = Container(width: width, height: height, decoration: BoxDecoration(color: base, borderRadius: borderRadius));
+    final Widget block =
+        Container(width: width, height: height, decoration: BoxDecoration(color: base, borderRadius: borderRadius));
     if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return block;
     return Shimmer.fromColors(baseColor: base, highlightColor: highlight, child: block);
   }

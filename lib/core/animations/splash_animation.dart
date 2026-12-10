@@ -35,12 +35,15 @@ class _SplashAnimationState extends State<SplashAnimation> with TickerProviderSt
   late final AnimationController _intro = AnimationController(vsync: this, duration: _introDuration);
   late final AnimationController _loop = AnimationController(vsync: this, duration: _loopDuration);
 
-  late final Animation<double> _logoFade = CurvedAnimation(parent: _intro, curve: const Interval(0, 0.22, curve: Curves.easeOut));
+  late final Animation<double> _logoFade =
+      CurvedAnimation(parent: _intro, curve: const Interval(0, 0.22, curve: Curves.easeOut));
   late final Animation<double> _logoScale = Tween<double>(begin: 0.95, end: 1).animate(
     CurvedAnimation(parent: _intro, curve: const Interval(0, 0.22, curve: Curves.easeOutCubic)),
   );
-  late final Animation<double> _badge = CurvedAnimation(parent: _intro, curve: const Interval(0.22, 0.44, curve: Curves.easeOut));
-  late final Animation<double> _route = CurvedAnimation(parent: _intro, curve: const Interval(0.44, 1, curve: Curves.easeInOut));
+  late final Animation<double> _badge =
+      CurvedAnimation(parent: _intro, curve: const Interval(0.22, 0.44, curve: Curves.easeOut));
+  late final Animation<double> _route =
+      CurvedAnimation(parent: _intro, curve: const Interval(0.44, 1, curve: Curves.easeInOut));
 
   bool _reduceMotion = false;
 
@@ -85,8 +88,8 @@ class _SplashAnimationState extends State<SplashAnimation> with TickerProviderSt
           final _Artboard artboard = _Artboard(size);
           return Stack(fit: StackFit.expand, children: [
             RepaintBoundary(child: CustomPaint(painter: _CornerCurvesPainter(artboard))),
-
-            RepaintBoundary(child: CustomPaint(
+            RepaintBoundary(
+                child: CustomPaint(
               painter: _RoutePainter(
                 artboard: artboard,
                 intro: _intro,
@@ -96,7 +99,6 @@ class _SplashAnimationState extends State<SplashAnimation> with TickerProviderSt
                 reduceMotion: _reduceMotion,
               ),
             )),
-
             Positioned.fromRect(
               rect: artboard.rect(_Artboard.logoRect),
               child: _SplitLogo(fade: _logoFade, scale: _logoScale, badge: _badge),
@@ -131,7 +133,8 @@ class _Artboard {
 
   Offset point(double x, double y) => origin + Offset(x * scale, y * scale);
 
-  Rect rect(Rect r) => Rect.fromLTWH(origin.dx + r.left * scale, origin.dy + r.top * scale, r.width * scale, r.height * scale);
+  Rect rect(Rect r) =>
+      Rect.fromLTWH(origin.dx + r.left * scale, origin.dy + r.top * scale, r.width * scale, r.height * scale);
 }
 
 /// The logo with its "Motorista" badge revealed separately (both halves come
@@ -147,7 +150,8 @@ class _SplitLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget image = Image.asset(Images.brandLogo, fit: BoxFit.contain, gaplessPlayback: true, excludeFromSemantics: true);
+    final Widget image =
+        Image.asset(Images.brandLogo, fit: BoxFit.contain, gaplessPlayback: true, excludeFromSemantics: true);
     return Stack(fit: StackFit.expand, children: [
       FadeTransition(
         opacity: fade,
@@ -196,20 +200,41 @@ class _CornerCurvesPainter extends CustomPainter {
     // Top-left corner, anchored to (0, 0).
     canvas.save();
     canvas.scale(k);
-    canvas.drawPath(Path()
-      ..moveTo(0, 0)..lineTo(258, 0)..cubicTo(191, 80, 91, 111, 0, 183)..close(), black);
-    canvas.drawPath(Path()
-      ..moveTo(175, 114)..quadraticBezierTo(282, 58, 322, 0)..lineTo(370, 0)..quadraticBezierTo(287, 76, 175, 114)..close(), white);
+    canvas.drawPath(
+        Path()
+          ..moveTo(0, 0)
+          ..lineTo(258, 0)
+          ..cubicTo(191, 80, 91, 111, 0, 183)
+          ..close(),
+        black);
+    canvas.drawPath(
+        Path()
+          ..moveTo(175, 114)
+          ..quadraticBezierTo(282, 58, 322, 0)
+          ..lineTo(370, 0)
+          ..quadraticBezierTo(287, 76, 175, 114)
+          ..close(),
+        white);
     canvas.restore();
 
     // Bottom-right corner, anchored to the bottom-right of the screen.
     canvas.save();
     canvas.translate(size.width - _Artboard.width * k, size.height - _Artboard.height * k);
     canvas.scale(k);
-    canvas.drawPath(Path()
-      ..moveTo(928, 1504)..quadraticBezierTo(784, 1554, 673, 1648)..lineTo(928, 1648)..close(), black);
-    canvas.drawPath(Path()
-      ..moveTo(520, 1648)..quadraticBezierTo(658, 1553, 800, 1519)..quadraticBezierTo(674, 1570, 594, 1648)..close(), white);
+    canvas.drawPath(
+        Path()
+          ..moveTo(928, 1504)
+          ..quadraticBezierTo(784, 1554, 673, 1648)
+          ..lineTo(928, 1648)
+          ..close(),
+        black);
+    canvas.drawPath(
+        Path()
+          ..moveTo(520, 1648)
+          ..quadraticBezierTo(658, 1553, 800, 1519)
+          ..quadraticBezierTo(674, 1570, 594, 1648)
+          ..close(),
+        white);
     canvas.restore();
   }
 

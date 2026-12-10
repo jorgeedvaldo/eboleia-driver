@@ -26,24 +26,31 @@ class AppEmptyState extends StatelessWidget {
 
   /// No internet connection.
   const AppEmptyState.offline({super.key, required this.title, this.message, this.actionLabel, this.onAction})
-      : illustration = AppAssets.statusWarning, illustrationSize = 120;
+      : illustration = AppAssets.statusWarning,
+        illustrationSize = 120;
 
   /// Generic error with a retry action.
   const AppEmptyState.error({super.key, required this.title, this.message, this.actionLabel, this.onAction})
-      : illustration = AppAssets.statusWarning, illustrationSize = 120;
+      : illustration = AppAssets.statusWarning,
+        illustrationSize = 120;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return Center(child: Padding(
+    return Center(
+        child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.xl),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Image.asset(illustration, width: illustrationSize, height: illustrationSize, fit: BoxFit.contain, excludeFromSemantics: true),
+        Image.asset(illustration,
+            width: illustrationSize, height: illustrationSize, fit: BoxFit.contain, excludeFromSemantics: true),
         const SizedBox(height: AppSpacing.md),
-        Text(title, textAlign: TextAlign.center, style: AppTypography.subtitle.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text(title,
+            textAlign: TextAlign.center,
+            style: AppTypography.subtitle.copyWith(color: theme.textTheme.bodyMedium?.color)),
         if (message != null) ...[
           const SizedBox(height: AppSpacing.xs),
-          Text(message!, textAlign: TextAlign.center, style: AppTypography.bodyRegular.copyWith(color: theme.hintColor)),
+          Text(message!,
+              textAlign: TextAlign.center, style: AppTypography.bodyRegular.copyWith(color: theme.hintColor)),
         ],
         if (actionLabel != null && onAction != null) ...[
           const SizedBox(height: AppSpacing.lg),

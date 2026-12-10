@@ -145,7 +145,8 @@ class _AppTextFieldState extends State<AppTextField> {
                 padding: const EdgeInsets.all(AppSpacing.sm),
                 child: AppIcon(widget.prefixIcon!, variant: AppIconVariant.muted, size: AppIconSize.small),
               ),
-        prefixIconConstraints: const BoxConstraints(minWidth: AppSpacing.minTapTarget, minHeight: AppSpacing.minTapTarget),
+        prefixIconConstraints:
+            const BoxConstraints(minWidth: AppSpacing.minTapTarget, minHeight: AppSpacing.minTapTarget),
         suffixIcon: suffix,
         enabledBorder: widget.isValid ? success : null,
         focusedBorder: widget.isValid ? success : null,

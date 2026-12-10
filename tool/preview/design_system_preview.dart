@@ -53,16 +53,15 @@ class _GalleryState extends State<_Gallery> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     Widget title(String text) => Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
-      child: Text(text, style: AppTypography.heading3.copyWith(color: theme.textTheme.bodyMedium?.color)),
-    );
+          padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
+          child: Text(text, style: AppTypography.heading3.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Design System')),
       body: Stack(children: [
         ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 120), children: [
           Center(child: Image.asset(AppAssets.logo, height: 96)),
-
           title('Disponibilidade'),
           AppAvailabilitySwitch(
             isOnline: _online,
@@ -72,21 +71,22 @@ class _GalleryState extends State<_Gallery> {
             onlineSubtitle: 'Está disponível para receber pedidos de viagem.',
             offlineSubtitle: 'Active para começar a receber pedidos de viagem.',
           ),
-
           title('Cards'),
           const AppBalanceCard(icon: AppIcons.wallet, title: 'Saldo da carteira', amount: '0,00 Kz'),
           const SizedBox(height: AppSpacing.xs),
-          const IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Expanded(child: AppStatCard(icon: AppIcons.earnings, label: 'Ganhos totais', value: '0,00 Kz')),
             SizedBox(width: AppSpacing.xs),
-            Expanded(child: AppStatCard(icon: AppIcons.review, accent: AppColors.warning, label: 'Avaliação', value: '0.0')),
+            Expanded(
+                child: AppStatCard(icon: AppIcons.review, accent: AppColors.warning, label: 'Avaliação', value: '0.0')),
           ])),
           const SizedBox(height: AppSpacing.xs),
-          const AppCard(child: Column(children: [
+          const AppCard(
+              child: Column(children: [
             AppInfoRow(icon: AppIcons.car, label: 'Veículo', value: '—'),
             AppInfoRow(icon: AppIcons.card, label: 'Método de pagamento', value: '—'),
           ])),
-
           title('Botões'),
           AppButton(label: 'Botão primário', onPressed: () {}),
           const SizedBox(height: AppSpacing.xs),
@@ -105,7 +105,6 @@ class _GalleryState extends State<_Gallery> {
             SizedBox(width: AppSpacing.xs),
             Expanded(child: AppButton(label: 'A carregar', onPressed: null, isLoading: true)),
           ]),
-
           title('Campos'),
           const AppTextField(label: 'Telemóvel', prefixIcon: AppIcons.call),
           const SizedBox(height: AppSpacing.sm),
@@ -116,7 +115,6 @@ class _GalleryState extends State<_Gallery> {
           const AppTextField(label: 'Matrícula', prefixIcon: AppIcons.car, errorText: 'Campo obrigatório'),
           const SizedBox(height: AppSpacing.sm),
           const AppTextField.money(label: 'Valor a levantar'),
-
           title('Estados'),
           const Wrap(spacing: 8, runSpacing: 8, children: [
             AppStatusBadge(label: 'Online', status: AppStatus.success),
@@ -132,29 +130,49 @@ class _GalleryState extends State<_Gallery> {
             Expanded(child: AppLoading(message: 'A carregar…')),
           ]),
           const AppEmptyState(illustration: AppAssets.emptyTrip, title: 'Nenhuma viagem encontrada'),
-
           title('Ícones'),
           Wrap(spacing: 16, runSpacing: 16, children: [
             for (final String icon in const [
-              AppIcons.home, AppIcons.activity, AppIcons.earnings, AppIcons.wallet, AppIcons.payout,
-              AppIcons.online, AppIcons.offline, AppIcons.steeringWheel, AppIcons.car, AppIcons.parcel,
-              AppIcons.route, AppIcons.destination, AppIcons.driverLicense, AppIcons.shieldCheck,
-              AppIcons.review, AppIcons.notification, AppIcons.message, AppIcons.support, AppIcons.profile,
-              AppIcons.settings, AppIcons.acceptRide, AppIcons.rejectRide,
+              AppIcons.home,
+              AppIcons.activity,
+              AppIcons.earnings,
+              AppIcons.wallet,
+              AppIcons.payout,
+              AppIcons.online,
+              AppIcons.offline,
+              AppIcons.steeringWheel,
+              AppIcons.car,
+              AppIcons.parcel,
+              AppIcons.route,
+              AppIcons.destination,
+              AppIcons.driverLicense,
+              AppIcons.shieldCheck,
+              AppIcons.review,
+              AppIcons.notification,
+              AppIcons.message,
+              AppIcons.support,
+              AppIcons.profile,
+              AppIcons.settings,
+              AppIcons.acceptRide,
+              AppIcons.rejectRide,
             ])
               AppIcon(icon, variant: AppIconVariant.orange),
           ]),
         ]),
-        Positioned(left: 16, right: 16, bottom: 16, child: AppBottomNavigation(
-          currentIndex: _tab,
-          onTap: (i) => setState(() => _tab = i),
-          items: const [
-            AppBottomNavigationItem(label: 'Início', icon: AppIcons.home),
-            AppBottomNavigationItem(label: 'Actividade', icon: AppIcons.activity),
-            AppBottomNavigationItem(label: 'Notificações', icon: AppIcons.notification, badgeCount: 3),
-            AppBottomNavigationItem(label: 'Carteira', icon: AppIcons.wallet),
-          ],
-        )),
+        Positioned(
+            left: 16,
+            right: 16,
+            bottom: 16,
+            child: AppBottomNavigation(
+              currentIndex: _tab,
+              onTap: (i) => setState(() => _tab = i),
+              items: const [
+                AppBottomNavigationItem(label: 'Início', icon: AppIcons.home),
+                AppBottomNavigationItem(label: 'Actividade', icon: AppIcons.activity),
+                AppBottomNavigationItem(label: 'Notificações', icon: AppIcons.notification, badgeCount: 3),
+                AppBottomNavigationItem(label: 'Carteira', icon: AppIcons.wallet),
+              ],
+            )),
       ]),
     );
   }

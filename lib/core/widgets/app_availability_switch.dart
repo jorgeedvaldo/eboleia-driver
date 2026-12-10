@@ -12,19 +12,26 @@ class AppAvailabilityIndicator extends StatelessWidget {
   final String onlineLabel;
   final String offlineLabel;
 
-  const AppAvailabilityIndicator({super.key, required this.isOnline, required this.onlineLabel, required this.offlineLabel});
+  const AppAvailabilityIndicator(
+      {super.key, required this.isOnline, required this.onlineLabel, required this.offlineLabel});
 
   @override
   Widget build(BuildContext context) {
     final Color color = isOnline ? AppColors.success : AppColors.textSecondary;
     final String label = isOnline ? onlineLabel : offlineLabel;
     if (label.isEmpty) {
-      return Container(width: 14, height: 14, decoration: BoxDecoration(color: color, shape: BoxShape.circle,
-        border: Border.all(color: AppColors.white, width: 2)));
+      return Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(
+              color: color, shape: BoxShape.circle, border: Border.all(color: AppColors.white, width: 2)));
     }
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle,
-        border: Border.all(color: AppColors.white, width: 1.5))),
+      Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+              color: color, shape: BoxShape.circle, border: Border.all(color: AppColors.white, width: 1.5))),
       const SizedBox(width: AppSpacing.xs - 2),
       Text(label, style: AppTypography.caption.copyWith(color: color, fontWeight: FontWeight.w600)),
     ]);
@@ -79,22 +86,31 @@ class AppAvailabilitySwitch extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Row(children: [
               Container(
-                width: 48, height: 48,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
                 alignment: Alignment.center,
                 child: AppIcon(isOnline ? AppIcons.online : AppIcons.offline, variant: AppIconVariant.white),
               ),
               const SizedBox(width: AppSpacing.md),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(isOnline ? onlineTitle : offlineTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: AppTypography.subtitle.copyWith(color: isOnline ? AppColors.success : theme.textTheme.bodyMedium?.color)),
+              Expanded(
+                  child:
+                      Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text(isOnline ? onlineTitle : offlineTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.subtitle
+                        .copyWith(color: isOnline ? AppColors.success : theme.textTheme.bodyMedium?.color)),
                 const SizedBox(height: 2),
-                Text(isOnline ? onlineSubtitle : offlineSubtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
-                  style: AppTypography.caption.copyWith(color: theme.hintColor)),
+                Text(isOnline ? onlineSubtitle : offlineSubtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.caption.copyWith(color: theme.hintColor)),
               ])),
               const SizedBox(width: AppSpacing.sm),
               isLoading
-                  ? const SizedBox.square(dimension: 28, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary))
+                  ? const SizedBox.square(
+                      dimension: 28, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.primary))
                   : Switch(value: isOnline, onChanged: onChanged, activeTrackColor: AppColors.success),
             ]),
           ),

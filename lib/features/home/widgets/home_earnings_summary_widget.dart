@@ -33,14 +33,17 @@ class HomeEarningsSummaryWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
-          IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: AppStatCard(
+          IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Expanded(
+                child: AppStatCard(
               icon: AppIcons.earnings,
               label: 'total_earning'.tr,
               value: PriceConverter.convertPrice(context, profileInfo.totalEarning ?? 0),
             )),
             const SizedBox(width: Dimensions.paddingSizeSmall),
-            Expanded(child: AppStatCard(
+            Expanded(
+                child: AppStatCard(
               icon: AppIcons.review,
               accent: AppColors.warning,
               label: '${'avg_rating'.tr} · ${profileInfo.reviewCount ?? 0} ${'review'.tr}',

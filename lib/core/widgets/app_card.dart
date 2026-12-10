@@ -58,7 +58,8 @@ class AppCard extends StatelessWidget {
     }
 
     return Container(
-      decoration: BoxDecoration(color: background, borderRadius: AppRadius.cardRadius, border: border, boxShadow: shadow),
+      decoration:
+          BoxDecoration(color: background, borderRadius: AppRadius.cardRadius, border: border, boxShadow: shadow),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -92,16 +93,21 @@ class AppStatCard extends StatelessWidget {
         if (icon != null) ...[
           Container(
             padding: const EdgeInsets.all(AppSpacing.xs),
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppRadius.sm)),
+            decoration:
+                BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppRadius.sm)),
             child: AppIcon(icon!, color: color, size: AppIconSize.small),
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
-        Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-          style: AppTypography.money.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text(value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.money.copyWith(color: theme.textTheme.bodyMedium?.color)),
         const SizedBox(height: AppSpacing.xxs),
-        Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
-          style: AppTypography.caption.copyWith(color: theme.hintColor)),
+        Text(label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.caption.copyWith(color: theme.hintColor)),
       ]),
     );
   }
@@ -137,7 +143,8 @@ class AppBalanceCard extends StatelessWidget {
           child: AppIcon(icon, variant: AppIconVariant.white),
         ),
         const SizedBox(width: AppSpacing.md),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Text(title, style: AppTypography.caption.copyWith(color: AppColors.white.withValues(alpha: 0.72))),
           const SizedBox(height: AppSpacing.xxs),
           FittedBox(
@@ -178,8 +185,12 @@ class AppInfoRow extends StatelessWidget {
         ],
         Expanded(child: Text(label, style: AppTypography.bodyRegular.copyWith(color: theme.hintColor))),
         if (value != null)
-          Flexible(child: Text(value!, textAlign: TextAlign.end, maxLines: 2, overflow: TextOverflow.ellipsis,
-            style: AppTypography.bodyLarge.copyWith(color: theme.textTheme.bodyMedium?.color))),
+          Flexible(
+              child: Text(value!,
+                  textAlign: TextAlign.end,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.bodyLarge.copyWith(color: theme.textTheme.bodyMedium?.color))),
         if (trailing != null) trailing!,
       ]),
     );
