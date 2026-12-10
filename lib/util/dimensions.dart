@@ -4,6 +4,9 @@ import 'package:ride_sharing_user_app/localization/localization_controller.dart'
 
 /// Spacing, size and font tokens.
 ///
+/// Aligned with the eBoleia Motorista design system (`lib/core/theme`):
+/// spacing on a 4/8 grid, radii 8/12/16/24.
+///
 /// Width- and locale-dependent values are getters, so they follow the current
 /// window size, locale and text scale instead of being frozen at first use.
 ///
@@ -35,26 +38,26 @@ class Dimensions {
   static double scaled(double height) => height * (textScaleFactor < 1 ? 1 : textScaleFactor);
 
   @Deprecated('Use paddingSizeThree')
-  static const double paddingSizeTiny = 3.0;
-  static const double paddingSizeThree = 3.0;
-  static const double paddingSizeExtraSmall = 5.0;
-  static const double paddingSizeSeven = 7.0;
-  static const double paddingSizeSmall = 10.0;
+  static const double paddingSizeTiny = 4.0;
+  static const double paddingSizeThree = 4.0;
+  static const double paddingSizeExtraSmall = 4.0;
+  static const double paddingSizeSeven = 8.0;
+  static const double paddingSizeSmall = 8.0;
   static const double paddingSize = 12.0;
-  static const double paddingSizeDefault = 15.0;
+  static const double paddingSizeDefault = 16.0;
   static const double paddingSizeLarge = 20.0;
-  static const double paddingSizeExtraLarge = 25.0;
-  static const double paddingSizeSignUp = 35.0;
-  static const double paddingSizeExtremeLarge = 30.0;
-  static const double paddingSizeOverLarge = 50.0;
+  static const double paddingSizeExtraLarge = 24.0;
+  static const double paddingSizeSignUp = 36.0;
+  static const double paddingSizeExtremeLarge = 32.0;
+  static const double paddingSizeOverLarge = 48.0;
   @Deprecated('Use paddingSizeOverLarge')
-  static const double paddingSizeOver = 50.0;
+  static const double paddingSizeOver = 48.0;
   static double get splashLogoWidth => Get.width <= 400 ? 120 : 150.0;
 
-  static const double radiusSmall = 5.0;
-  static const double radiusDefault = 10.0;
-  static const double radiusLarge = 15.0;
-  static const double radiusExtraLarge = 20.0;
+  static const double radiusSmall = 8.0;
+  static const double radiusDefault = 12.0;
+  static const double radiusLarge = 16.0;
+  static const double radiusExtraLarge = 24.0;
 
   static const double webMaxWidth = 1170;
   static const double identityImageWidth = 130;
@@ -63,13 +66,13 @@ class Dimensions {
   static const double appBarHeight = 250;
   static const double androidAppBarHeight = 200;
 
-  static const double iconSizeSmall = 15;
+  static const double iconSizeSmall = 16;
   static const double iconSizeMedium = 20;
   static const double rewardImageSize = 70;
   static const double rewardImageSizeOfferPage = 150;
   static const double customerReactionSize = 100;
-  static const double iconSizeLarge = 25;
-  static const double iconSizeExtraLarge = 30;
+  static const double iconSizeLarge = 24;
+  static const double iconSizeExtraLarge = 32;
   static const double iconSizeOnline = 100;
   static const double iconSizeOffline = 50;
   static const double iconSizeDoubleExtraLarge = 40;
@@ -96,6 +99,6 @@ class Dimensions {
   static const double minTapTarget = 48;
 
   /// Height of the primary driving-time actions (accept/decline, OTP, trip status).
-  static const double driverActionButtonHeight = 52;
+  static const double driverActionButtonHeight = 56;
 
 }

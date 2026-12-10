@@ -1,3 +1,4 @@
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ class ChartWidget extends StatefulWidget {
 
 class _ChartWidgetState extends State<ChartWidget> {
   List<Color> gradientColors = [
-    const Color(0xFF00A08D),
+    AppColors.primary,
     const Color(0x80FFFFFF),
   ];
 

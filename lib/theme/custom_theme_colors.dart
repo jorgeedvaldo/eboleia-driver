@@ -19,17 +19,17 @@ class CustomThemeColors extends ThemeExtension<CustomThemeColors> {
 
   // Predefined themes for light and dark modes
   factory CustomThemeColors.light() => const CustomThemeColors(
-    upComingTagColor: Color(0xff5D40B2),
-    warningBackGroundColor: Color(0xffFFF1F1),
-      infoColor:  Color(0xFF0177CD),
+    upComingTagColor: Color(0xFF2196F3),
+    warningBackGroundColor: Color(0xFFFDECEC),
+    infoColor: Color(0xFF2196F3),
     shimmerBaseColor: Color(0xFFEEEEEE),
     shimmerHighlightColor: Color(0xFFFAFAFA),
   );
 
   factory CustomThemeColors.dark() => const CustomThemeColors(
-      upComingTagColor: Color(0xff5D40B2),
-      warningBackGroundColor: Color(0xff3D2A2A),
-      infoColor:  Color(0xFF0177CD),
+      upComingTagColor: Color(0xFF2196F3),
+      warningBackGroundColor: Color(0xFF3D2A2A),
+      infoColor: Color(0xFF2196F3),
       shimmerBaseColor: Color(0xFF2E2E2E),
       shimmerHighlightColor: Color(0xFF3D3D3D),
   );

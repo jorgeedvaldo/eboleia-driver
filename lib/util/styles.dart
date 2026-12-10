@@ -1,72 +1,68 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/core/theme/app_shadows.dart';
+
+// Text styles are kept under their historical names so every screen picks up
+// Montserrat from here; the full type scale lives in `core/theme/app_typography.dart`.
 
 const sfProLight = TextStyle(
-  fontFamily: 'SFProText',
-  fontWeight: FontWeight.w300,
+  fontFamily: 'Montserrat',
+  fontWeight: FontWeight.w400,
 );
 
 const textRegular = TextStyle(
-  fontFamily: 'SFProText',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w400,
 );
 
 const textMedium = TextStyle(
-  fontFamily: 'SFProText',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w500,
 );
 
 const textSemiBold = TextStyle(
-  fontFamily: 'SFProText',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w600,
 );
 
 const textBold = TextStyle(
-  fontFamily: 'SFProText',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w700,
 );
 
 const textHeavy = TextStyle(
-  fontFamily: 'SFProText',
-  fontWeight: FontWeight.w900,
+  fontFamily: 'Montserrat',
+  fontWeight: FontWeight.w700,
 );
 
 const textRobotoRegular = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w400,
 );
 
 const textRobotoMedium = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w500,
 );
 
 const textRobotoBold = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w700,
 );
 
 const textRobotoBlack = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: 'Montserrat',
   fontWeight: FontWeight.w900,
 );
 
 // Getters, not variables: a top-level variable is evaluated once, so the
 // shadows would keep the theme that was active at first use.
-List<BoxShadow>? get searchBoxShadow => Get.isDarkMode ? null : [const BoxShadow(
-    offset: Offset(0,3),
-    color: Color(0x208F94FB), blurRadius: 5, spreadRadius: 2)];
+List<BoxShadow>? get searchBoxShadow => Get.isDarkMode ? null : AppShadows.card;
 
 
-List<BoxShadow>? get cardShadow => Get.isDarkMode? null:[BoxShadow(
-  offset: const Offset(1, 0),
-  blurRadius: 1,spreadRadius: 1,
-  color: Colors.black.withValues(alpha: 0.5),
-)];
+List<BoxShadow>? get cardShadow => Get.isDarkMode ? null : AppShadows.card;
 
 
 List<BoxShadow>? get shadow => Get.isDarkMode ? [BoxShadow(
     offset: const Offset(0,3),
-    color: Colors.black.withValues(alpha: 0.3), blurRadius: 1, spreadRadius: 2)] : [BoxShadow(
-    offset: const Offset(0,3),
-    color: Colors.grey[100]!, blurRadius: 1, spreadRadius: 2)];
+    color: Colors.black.withValues(alpha: 0.3), blurRadius: 1, spreadRadius: 2)] : AppShadows.card;
