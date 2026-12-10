@@ -1,0 +1,25 @@
+// Vendored copy of video_thumbnail 0.5.6 (pub.dev), patched for Gradle 9 / AGP 9:
+// the upstream script used the removed jcenter() repository and a pinned AGP 4.1 buildscript.
+// The AGP version now comes from the host app's settings.gradle.kts.
+group 'xyz.justsoft.video_thumbnail'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'xyz.justsoft.video_thumbnail'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 21
+    }
+
+    lint {
+        disable 'InvalidPackage'
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}

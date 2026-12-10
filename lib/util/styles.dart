@@ -1,0 +1,72 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
+
+const sfProLight = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w300,
+);
+
+const textRegular = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w400,
+);
+
+const textMedium = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w500,
+);
+
+const textSemiBold = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w600,
+);
+
+const textBold = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w700,
+);
+
+const textHeavy = TextStyle(
+  fontFamily: 'SFProText',
+  fontWeight: FontWeight.w900,
+);
+
+const textRobotoRegular = TextStyle(
+  fontFamily: 'Roboto',
+  fontWeight: FontWeight.w400,
+);
+
+const textRobotoMedium = TextStyle(
+  fontFamily: 'Roboto',
+  fontWeight: FontWeight.w500,
+);
+
+const textRobotoBold = TextStyle(
+  fontFamily: 'Roboto',
+  fontWeight: FontWeight.w700,
+);
+
+const textRobotoBlack = TextStyle(
+  fontFamily: 'Roboto',
+  fontWeight: FontWeight.w900,
+);
+
+// Getters, not variables: a top-level variable is evaluated once, so the
+// shadows would keep the theme that was active at first use.
+List<BoxShadow>? get searchBoxShadow => Get.isDarkMode ? null : [const BoxShadow(
+    offset: Offset(0,3),
+    color: Color(0x208F94FB), blurRadius: 5, spreadRadius: 2)];
+
+
+List<BoxShadow>? get cardShadow => Get.isDarkMode? null:[BoxShadow(
+  offset: const Offset(1, 0),
+  blurRadius: 1,spreadRadius: 1,
+  color: Colors.black.withValues(alpha: 0.5),
+)];
+
+
+List<BoxShadow>? get shadow => Get.isDarkMode ? [BoxShadow(
+    offset: const Offset(0,3),
+    color: Colors.black.withValues(alpha: 0.3), blurRadius: 1, spreadRadius: 2)] : [BoxShadow(
+    offset: const Offset(0,3),
+    color: Colors.grey[100]!, blurRadius: 1, spreadRadius: 2)];
