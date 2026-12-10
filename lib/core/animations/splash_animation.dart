@@ -148,29 +148,38 @@ class _SplitLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget image = Image.asset(Images.brandLogo, fit: BoxFit.contain, gaplessPlayback: true, excludeFromSemantics: true);
-    return Column(children: [
-      Expanded(
-        flex: (_split * 1000).round(),
-        child: FadeTransition(
-          opacity: fade,
-          child: ScaleTransition(
-            scale: scale,
-            child: ClipRect(child: Align(alignment: Alignment.topCenter, heightFactor: _split, child: image)),
-          ),
+    return Stack(fit: StackFit.expand, children: [
+      FadeTransition(
+        opacity: fade,
+        child: ScaleTransition(
+          scale: scale,
+          alignment: const Alignment(0, _split - 1),
+          child: ClipRect(clipper: const _BandClipper(0, _split), child: image),
         ),
       ),
-      Expanded(
-        flex: ((1 - _split) * 1000).round(),
-        child: FadeTransition(
-          opacity: badge,
-          child: SlideTransition(
-            position: Tween<Offset>(begin: const Offset(0, 0.25), end: Offset.zero).animate(badge),
-            child: ClipRect(child: Align(alignment: Alignment.bottomCenter, heightFactor: 1 - _split, child: image)),
-          ),
+      FadeTransition(
+        opacity: badge,
+        child: SlideTransition(
+          position: Tween<Offset>(begin: const Offset(0, 0.06), end: Offset.zero).animate(badge),
+          child: ClipRect(clipper: const _BandClipper(_split, 1), child: image),
         ),
       ),
     ]);
   }
+}
+
+/// Clips a child to a horizontal band, given as fractions of its height.
+class _BandClipper extends CustomClipper<Rect> {
+  final double top;
+  final double bottom;
+
+  const _BandClipper(this.top, this.bottom);
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, size.height * top, size.width, size.height * bottom);
+
+  @override
+  bool shouldReclip(_BandClipper oldClipper) => oldClipper.top != top || oldClipper.bottom != bottom;
 }
 
 class _CornerCurvesPainter extends CustomPainter {
@@ -227,6 +236,7 @@ class _RoutePainter extends CustomPainter {
 
   static const Offset _origin = Offset(171, 1199);
   static const Offset _destination = Offset(746, 1064);
+  static const double _routeOffsetY = 120;
 
   Path _routePath() => Path()
     ..moveTo(191, 1227)
@@ -240,6 +250,8 @@ class _RoutePainter extends CustomPainter {
     canvas.save();
     canvas.translate(artboard.origin.dx, artboard.origin.dy);
     canvas.scale(artboard.scale);
+    // Keep the route clear of the logo badge (the logo fills its kit frame).
+    canvas.translate(0, _routeOffsetY);
 
     final double routeProgress = route.value;
     final ui.PathMetric metric = _routePath().computeMetrics().first;

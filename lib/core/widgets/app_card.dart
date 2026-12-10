@@ -52,7 +52,9 @@ class AppCard extends StatelessWidget {
         background = theme.cardColor;
         shadow = isDark ? AppShadows.none : AppShadows.floating;
       case AppCardTone.dark:
-        background = AppColors.secondary;
+        // On the dark theme the black card would merge with the background.
+        background = isDark ? AppColors.darkSurfaceHigh : AppColors.secondary;
+        if (isDark) border = Border.all(color: AppColors.primary.withValues(alpha: 0.35));
     }
 
     return Container(
