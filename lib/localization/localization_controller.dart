@@ -20,9 +20,9 @@ class LocalizationController extends GetxController  implements GetxService{
     loadCurrentLanguage();
   }
 
-  Locale _locale = Locale(AppConstants.languages[0].languageCode, AppConstants.languages[0].countryCode);
+  Locale _locale = localeOf(AppConstants.defaultLanguage);
   bool _isLtr = true;
-  int _selectIndex = 0;
+  int _selectIndex = AppConstants.languages.indexOf(AppConstants.defaultLanguage);
   List<LanguageModel> _languages = [];
   bool isLoading = false;
   Locale get locale => _locale;

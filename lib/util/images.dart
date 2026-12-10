@@ -2,6 +2,7 @@ class Images {
   static const String logo = 'assets/brand/app_icon.png';
   static const String saudi = 'assets/image/saudi.png';
   static const String unitedKingdom = 'assets/image/united_kingdom.png';
+  static const String angola = 'assets/image/angola.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String personPlaceholder = 'assets/image/person_placeholder.png';
   static const String lock = 'assets/image/lock.png';

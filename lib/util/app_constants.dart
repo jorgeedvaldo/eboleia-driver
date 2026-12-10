@@ -178,7 +178,12 @@ class AppConstants {
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.unitedKingdom, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.saudi, languageName: 'عربي', countryCode: 'SA', languageCode: 'ar'),
+    LanguageModel(imageUrl: Images.angola, languageName: 'Português', countryCode: 'AO', languageCode: 'pt'),
   ];
+
+  /// Language of a fresh install (eBoleia Motorista is for Angola). English stays first in
+  /// [languages]: it is the base every language falls back to for a missing key.
+  static LanguageModel get defaultLanguage => languages[2];
 
   static const int imageQuality = 80;
 

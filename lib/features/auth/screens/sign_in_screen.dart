@@ -9,7 +9,9 @@ import 'package:ride_sharing_user_app/features/auth/screens/sign_up_screen.dart'
 import 'package:ride_sharing_user_app/features/html/domain/html_enum_types.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
+import 'package:ride_sharing_user_app/util/app_constants.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
+import 'package:ride_sharing_user_app/core/theme/app_typography.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
 import 'package:ride_sharing_user_app/features/dashboard/controllers/bottom_menu_controller.dart';
@@ -74,12 +76,14 @@ class _SignInScreenState extends State<SignInScreen> {
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                         const SizedBox(height: Dimensions.paddingSizeSignUp),
 
-                        Center(child: Image.asset( Images.logoWithName, height: 60)),
-                        const SizedBox(height: Dimensions.paddingSizeSignUp),
+                        Center(child: Image.asset(Images.logoWithName, height: 64, semanticLabel: AppConstants.appName)),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
+                        Center(child: Image.asset(Images.illustrationLogin, height: 140, excludeFromSemantics: true)),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
 
                         Text(
                           'login'.tr,
-                          style: textBold.copyWith(fontSize: Dimensions.fontSizeTwenty),
+                          style: AppTypography.heading2.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
