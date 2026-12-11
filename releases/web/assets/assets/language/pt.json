@@ -1116,5 +1116,6 @@
   "you_are_offline": "Está offline",
   "online_receiving_trips_hint": "Está disponível para receber pedidos de viagem.",
   "offline_go_online_hint": "Active para começar a receber pedidos de viagem.",
-  "avg_rating": "Classificação"
+  "avg_rating": "Classificação",
+  "allow_location_in_browser": "O acesso à localização está bloqueado para este site. Permita a localização nas definições do navegador (no iPhone: Definições > Safari > Localização, ou menu «aA» > Definições do site) e tente novamente."
 }

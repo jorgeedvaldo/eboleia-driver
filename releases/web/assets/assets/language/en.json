@@ -1116,5 +1116,6 @@
   "you_are_offline": "You are offline",
   "online_receiving_trips_hint": "You are available to receive trip requests.",
   "offline_go_online_hint": "Turn on to start receiving trip requests.",
-  "avg_rating": "Rating"
+  "avg_rating": "Rating",
+  "allow_location_in_browser": "Location access is blocked for this site. Allow location in your browser settings (on iPhone: Settings > Safari > Location, or the “aA” menu > Website Settings), then try again."
 }
