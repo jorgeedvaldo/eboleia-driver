@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:app_links/app_links.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -27,9 +28,15 @@ class LoginHelper{
 
   void handleIncomingLinks(Map<String, dynamic>? notificationData) async {
 
-    final appLinks = AppLinks();
-    final Uri? initialLink = await appLinks.getInitialLink();
-    final String? deepLinkPath = initialLink?.path;
+    Uri? initialLink;
+    try {
+      initialLink = await AppLinks().getInitialLink();
+    } catch (_) {
+      // No link plugin available (e.g. some web builds): open the app normally.
+    }
+    // Only a live tracking link (/locate-driver/<id>) opens the tracking screen. On the web
+    // getInitialLink() returns the page address itself (e.g. "/"), which is not a link.
+    final String? deepLinkPath = _trackingPath(initialLink);
 
     Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (!isSuccess) {
@@ -38,7 +45,7 @@ class LoginHelper{
       }
       if (_isForceUpdate(Get.find<SplashController>().config)) {
         Get.offAll(() => const AppVersionWarningScreen());
-      } else if (deepLinkPath != null && deepLinkPath.isNotEmpty) {
+      } else if (deepLinkPath != null) {
         Get.offAll(() => LiveLocationScreen(trackingUrl: deepLinkPath));
       } else {
         if (Get.find<LocalizationController>().haveLocalLanguageCode()) {
@@ -96,7 +103,16 @@ class LoginHelper{
       }
   }
 
+  static final RegExp _trackingLink = RegExp(r'/locate-(driver|user)/[^/]+/?$');
+
+  String? _trackingPath(Uri? link) {
+    final String? path = link?.path;
+    return (path != null && _trackingLink.hasMatch(path)) ? path : null;
+  }
+
   bool _isForceUpdate(ConfigModel? config) {
+    // The web build has no store to force an update from (and dart:io Platform throws there).
+    if (kIsWeb) return false;
     double minimumVersion = Platform.isAndroid
         ? config?.androidAppMinimumVersion ?? 0
         : Platform.isIOS

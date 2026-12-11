@@ -91,7 +91,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 return Positioned(
                   left: 0, right: 0, bottom: Dimensions.paddingSizeExtraLarge,
                   child: SafeArea(child: Center(child: ButtonWidget(
-                    width: 160,
+                    width: 220,
                     backgroundColor: AppColors.secondary,
                     buttonText: 'retry'.tr,
                     onPressed: () {

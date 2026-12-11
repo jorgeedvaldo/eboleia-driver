@@ -28,7 +28,11 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   }
 
   void _loadDate()async{
-    await FirebaseMessaging.instance.requestPermission();
+    try {
+      await FirebaseMessaging.instance.requestPermission();
+    } catch (_) {
+      // Without Firebase (web build without Firebase options) there is nothing to ask for.
+    }
   }
 
   @override
