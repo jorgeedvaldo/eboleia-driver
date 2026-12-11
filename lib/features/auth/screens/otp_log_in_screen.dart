@@ -1,7 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/text_field_widget.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -13,7 +12,6 @@ import 'package:ride_sharing_user_app/features/html/domain/html_enum_types.dart'
 import 'package:ride_sharing_user_app/features/html/screens/policy_viewer_screen.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
-import 'package:ride_sharing_user_app/helper/svg_image_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -56,17 +54,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                     Center(child: Image.asset(Images.logoWithName, height: 75, width: 200)),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    FutureBuilder<String>(
-                        future: loadSvgAndChangeColors(Images.otpLoginGraphics, Theme.of(context).primaryColor),
-                        builder: (context, snapshot){
-                          if (snapshot.connectionState == ConnectionState.done && snapshot.hasData) {
-                            return SvgPicture.string(
-                                snapshot.data!
-                            );
-                          }
-                          return SvgPicture.asset(Images.otpLoginGraphics);
-                        }
-                    ),
+                    Center(child: Image.asset(Images.illustrationOtp, height: 168, excludeFromSemantics: true)),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     Text(

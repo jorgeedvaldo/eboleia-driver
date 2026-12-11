@@ -62,14 +62,14 @@ class _OutOfZoneMapScreenState extends State<OutOfZoneMapScreen> {
     ));
 
     location = await _getPosition();
-    byteData = await assetBundle.load(Images.carTop);
+    byteData = await assetBundle.load(Images.mapDriverCar);
     if(!mounted) return;
 
     if(location != null) {
       _markers.add(Marker(
           markerId: const MarkerId('marker id'),
           position: LatLng(location!.latitude, location!.longitude),
-          icon: BitmapDescriptor.bytes(byteData!.buffer.asUint8List(), width: 70 )
+          icon: BitmapDescriptor.bytes(byteData!.buffer.asUint8List(), width: 48)
       ));
     }
 
@@ -82,7 +82,7 @@ class _OutOfZoneMapScreenState extends State<OutOfZoneMapScreen> {
         _markers = {Marker(
             markerId: const MarkerId('marker id'),
             position: LatLng(location!.latitude, location!.longitude),
-            icon: BitmapDescriptor.bytes(byteData!.buffer.asUint8List(), width: 70)
+            icon: BitmapDescriptor.bytes(byteData!.buffer.asUint8List(), width: 48)
         )};
       }
 

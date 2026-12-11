@@ -1,3 +1,4 @@
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -21,7 +22,7 @@ class CustomTextField extends StatefulWidget {
     this.focusNode,
     this.inputAction = TextInputAction.done,
     this.maxLines = 1,
-    this.borderRadius = 50,
+    this.borderRadius = AppRadius.field,
     this.prefix = false,
     this.read = false,
   });
@@ -75,34 +76,25 @@ class _CustomTextFieldState extends State<CustomTextField> {
         hintText: widget.hintText,
         hintStyle: textRegular.copyWith(
           fontSize: Dimensions.fontSizeDefault,
-          color: Theme.of(context).hintColor.withValues(alpha: 0.6),
+          color: Theme.of(context).hintColor,
         ),
         filled: true,
         fillColor: Theme.of(context).cardColor,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide: BorderSide(
-            color: Theme.of(context).hintColor.withValues(alpha: 0.3),
-            width: 0.5,
-          ),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide: BorderSide(
-            color: Theme.of(context).hintColor.withValues(alpha: 0.3),
-            width: 0.5,
-          ),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide: BorderSide(
-            color: Theme.of(context).primaryColor,
-            width: 1,
-          ),
+          borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: Dimensions.paddingSizeDefault,
-          vertical: Dimensions.paddingSizeSmall,
+          vertical: Dimensions.paddingSizeDefault,
         ),
       ),
     );

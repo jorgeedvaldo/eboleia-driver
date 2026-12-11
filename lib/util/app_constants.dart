@@ -3,8 +3,8 @@ import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Drivemond Driver';
-  static const String baseUrl = 'YOUR_BASE_URL_HERE';
+  static const String appName = 'eBoleia Motorista';
+  static const String baseUrl = 'https://eboleia.com/app';
   static const String polylineMapKey = 'YOUR_MAP_KEY_HERE';
   static const double appVersion = 3.5;    /// Flutter SDK 3.50.1
   static const String configUri = '/api/driver/configuration';
@@ -178,7 +178,12 @@ class AppConstants {
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.unitedKingdom, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.saudi, languageName: 'عربي', countryCode: 'SA', languageCode: 'ar'),
+    LanguageModel(imageUrl: Images.angola, languageName: 'Português', countryCode: 'AO', languageCode: 'pt'),
   ];
+
+  /// Language of a fresh install (eBoleia Motorista is for Angola). English stays first in
+  /// [languages]: it is the base every language falls back to for a missing key.
+  static LanguageModel get defaultLanguage => languages[2];
 
   static const int imageQuality = 80;
 

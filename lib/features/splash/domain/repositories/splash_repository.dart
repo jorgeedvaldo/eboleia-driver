@@ -22,7 +22,7 @@ class SplashRepository implements SplashRepositoryInterface{
       return sharedPreferences.setBool(AppConstants.theme, false);
     }
     if(!sharedPreferences.containsKey(AppConstants.countryCode)) {
-      return sharedPreferences.setString(AppConstants.countryCode, AppConstants.languages[0].countryCode);
+      return sharedPreferences.setString(AppConstants.countryCode, AppConstants.defaultLanguage.countryCode);
     }
 
     return Future.value(true);

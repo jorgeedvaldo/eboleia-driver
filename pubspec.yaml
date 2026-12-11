@@ -116,31 +116,29 @@ flutter:
     - assets/language/
     - assets/svg/
     - assets/map/
+    - assets/brand/
+    - assets/illustrations/auth/
+    - assets/illustrations/empty/
+    - assets/illustrations/status/
+    - assets/icons/black/auth/
+    - assets/icons/black/communication/
+    - assets/icons/black/driver/
+    - assets/icons/black/location/
+    - assets/icons/black/mobility/
+    - assets/icons/black/navigation/
+    - assets/icons/black/payment/
+    - assets/icons/black/preferences/
+    - assets/icons/black/safety/
     - assets/
 
   fonts:
-    - family: SFProText
+    - family: Montserrat
       fonts:
-        - asset: assets/font/sf-pro-text-light.ttf
-          weight: 300
-        - asset: assets/font/sf-pro-text-regular.ttf
+        - asset: assets/fonts/Montserrat-Regular.ttf
           weight: 400
-        - asset: assets/font/sf-pro-text-medium.ttf
+        - asset: assets/fonts/Montserrat-Medium.ttf
           weight: 500
-        - asset: assets/font/sf-pro-text-semibold.ttf
+        - asset: assets/fonts/Montserrat-SemiBold.ttf
           weight: 600
-        - asset: assets/font/sf-pro-text-bold.ttf
+        - asset: assets/fonts/Montserrat-Bold.ttf
           weight: 700
-        - asset: assets/font/sf-pro-text-heavy.ttf
-          weight: 900
-
-    - family: Roboto
-      fonts:
-        - asset: assets/font/Roboto-Regular.ttf
-          weight: 400
-        - asset: assets/font/Roboto-Medium.ttf
-          weight: 500
-        - asset: assets/font/Roboto-Bold.ttf
-          weight: 700
-        - asset: assets/font/Roboto-Black.ttf
-          weight: 900

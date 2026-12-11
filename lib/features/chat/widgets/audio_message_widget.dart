@@ -193,7 +193,7 @@ class _AudioMessageWidgetState extends State<AudioMessageWidget> {
             width: 2.5, height: 6 + (_waveformLevels[index] * 16),
             margin: const EdgeInsets.symmetric(horizontal: 1),
             decoration: BoxDecoration(
-              color: index < highlightedBars ? Colors.teal : idleColor.withValues(alpha: 0.85),
+              color: index < highlightedBars ? Theme.of(context).primaryColor : idleColor.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(2),
             ),
           )),

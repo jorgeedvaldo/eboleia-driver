@@ -1,3 +1,5 @@
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
+import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -20,12 +22,13 @@ class ButtonWidget extends StatelessWidget {
   final bool isLoading;
   const ButtonWidget({
     super.key, this.onPressed, required this.buttonText, this.transparent = false, this.margin = EdgeInsets.zero,
-    this.width = Dimensions.webMaxWidth, this.height = Dimensions.minTapTarget, this.fontSize, this.radius = 5, this.icon,this.showBorder = false,this.borderWidth=1,
+    this.width = Dimensions.webMaxWidth, this.height = AppSpacing.buttonHeight, this.fontSize, this.radius = AppRadius.button, this.icon,this.showBorder = false,this.borderWidth=1,
     this.borderColor, this.textColor, this.backgroundColor, this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Design-system button: orange primary, grey when disabled, radius 12, height 52.
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
       backgroundColor:
       backgroundColor ?? (onPressed == null ? Theme.of(context).disabledColor : transparent ? Colors.transparent : Theme.of(context).primaryColor),
@@ -56,14 +59,14 @@ class ButtonWidget extends StatelessWidget {
           icon != null ?
           Padding(
             padding: const EdgeInsetsDirectional.only(end: Dimensions.paddingSizeExtraSmall),
-            child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Colors.white),
+            child: Icon(icon, size: 20, color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white)),
           ) :
           const SizedBox(),
 
           Flexible(
             child: Text(
               buttonText, textAlign: TextAlign.center,
-              style: textBold.copyWith(
+              style: textSemiBold.copyWith(
                 color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
                 fontSize: fontSize ?? Dimensions.fontSizeLarge,
                 overflow: TextOverflow.ellipsis,

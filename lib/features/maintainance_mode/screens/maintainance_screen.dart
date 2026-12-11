@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
@@ -63,7 +62,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> with WidgetsBindi
             child: Center(
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                SvgPicture.asset(Images.maintenanceSvg, width: 200, height: 200),
+                Image.asset(Images.maintenanceIllustration, width: 200, height: 200),
                 SizedBox(height: size.height * 0.07),
 
                 if(configModel != null) ... [

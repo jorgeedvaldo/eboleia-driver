@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -7,7 +6,6 @@ import 'package:ride_sharing_user_app/features/auth/screens/additional_sign_up_s
 import 'package:ride_sharing_user_app/features/auth/widgets/signup_appbar_widget.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
-import 'package:ride_sharing_user_app/helper/svg_image_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -43,20 +41,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
               Expanded(
                 child: SingleChildScrollView(child: Column(children: [
-                  SvgPicture.asset(Images.logoWithNameSvg, height: 40),
+                  Image.asset(Images.brandLogo, height: 72, semanticLabel: 'eBoleia Motorista'),
                   const SizedBox(height: Dimensions.paddingSizeSignUp),
 
-                  FutureBuilder<String>(
-                      future: loadSvgAndChangeColors(Images.signUpScreenLogoSvg, Theme.of(context).primaryColor),
-                      builder: (context, snapshot){
-                        if (snapshot.connectionState == ConnectionState.done && snapshot.hasData) {
-                          return SvgPicture.string(
-                              snapshot.data!
-                          );
-                        }
-                        return SvgPicture.asset(Images.signUpScreenLogoSvg);
-                      }
-                  ),
+                  Image.asset(Images.illustrationSignUp, height: 160),
                   const SizedBox(height: Dimensions.paddingSizeSignUp),
 
                   Text('choose_service'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeTwenty)),

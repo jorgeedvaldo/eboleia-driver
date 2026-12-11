@@ -1,3 +1,5 @@
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -45,7 +47,7 @@ class CustomerInfoWidget extends StatelessWidget {
           if(customer != null)
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if(customer!.firstName != null )
-                Text('${customer!.firstName!} ${customer!.lastName ?? ''}', style: textRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text('${customer!.firstName!} ${customer!.lastName ?? ''}', style: AppTypography.bodyLarge.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).textTheme.bodyMedium?.color), maxLines: 1, overflow: TextOverflow.ellipsis),
 
               if(customerRating != null && customerRating!.isNotEmpty)
                 Row(children: [
@@ -57,11 +59,12 @@ class CustomerInfoWidget extends StatelessWidget {
 
           fromTripDetails ? const SizedBox() :
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('estimated_fare'.tr, style: textMedium.copyWith(color: Theme.of(Get.context!).primaryColor)),
+            Text('estimated_fare'.tr, style: AppTypography.caption.copyWith(color: Theme.of(context).hintColor)),
 
+            // The fare is the figure the driver decides on: largest text of the card.
             Text(
               PriceConverter.convertPrice(Get.context!, fare != null ? double.parse(fare!) : 0),
-              style: textRobotoMedium.copyWith(color: Theme.of(Get.context!).primaryColor),
+              style: AppTypography.money.copyWith(color: Get.isDarkMode ? AppColors.primary : AppColors.primaryDark),
             ),
           ]),
         ]),

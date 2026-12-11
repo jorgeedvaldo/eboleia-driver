@@ -1,11 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/verification_from_enum.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
-import 'package:ride_sharing_user_app/helper/svg_image_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -55,17 +53,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: SingleChildScrollView(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                FutureBuilder<String>(
-                    future: loadSvgAndChangeColors(Images.forgetPasswordGraphics, Theme.of(context).primaryColor),
-                    builder: (context, snapshot){
-                      if (snapshot.connectionState == ConnectionState.done && snapshot.hasData) {
-                        return SvgPicture.string(
-                            snapshot.data!
-                        );
-                      }
-                      return SvgPicture.asset(Images.forgetPasswordGraphics);
-                    }
-                ),
+                Center(child: Image.asset(Images.illustrationForgotPassword, height: 168, excludeFromSemantics: true)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text(

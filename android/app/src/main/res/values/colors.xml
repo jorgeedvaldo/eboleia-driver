@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- eBoleia Motorista brand orange -->
+    <color name="ic_launcher_background">#FF7900</color>
+    <color name="splash_background">#FF7900</color>
+</resources>

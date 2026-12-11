@@ -28,9 +28,9 @@ class LocationTrackingController extends GetxController implements GetxService{
 
   @override
   void onInit() async{
-    car = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.carIconTop, width: 30);
-    bike = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.bike, width: 30);
-    destination = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.targetLocationIcon, width: 30);
+    car = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.mapDriverCar, width: 44);
+    bike = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.mapDriverBike, width: 44);
+    destination = await Get.find<RiderMapController>().convertAssetToUnit8List(Images.mapDestination, width: 48);
     super.onInit();
   }
 

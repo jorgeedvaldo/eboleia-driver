@@ -1,3 +1,5 @@
+import 'package:ride_sharing_user_app/features/home/widgets/home_earnings_summary_widget.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_measure_size.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -42,6 +44,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  /// Height of the floating profile/availability card, so the content starts below it.
+  double _statusCardHeight = 0;
+
   /// When the Home data was last fully loaded. Static so it survives the
   /// HomeScreen re-mounts caused by Get.offAll(DashboardScreen).
   static DateTime? _lastLoadedAt;
@@ -185,7 +190,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   SliverToBoxAdapter(child: GetBuilder<ProfileController>(builder: (profileController) {
                     return profileController.profileInfo != null ?
                     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const SizedBox(height: 60.0),
+                      // The floating status card overlaps the header by 30 px; keep the content below it.
+                      SizedBox(height: _statusCardHeight > 0 ? _statusCardHeight - 30 + Dimensions.paddingSizeDefault : 60.0),
 
                       if((profileController.profileInfo?.isPaused ?? false) && profileController.profileInfo?.pausedReason != 'face_verification' && profileController.profileInfo?.pausedReason != 'cash_in_hand_limit')...[
                         const AccountPausedWarningWidget(),
@@ -242,6 +248,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
 
 
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
+                      const HomeEarningsSummaryWidget(),
+
                       if(profileController.profileInfo?.vehicle != null)
                         const MyActivityListViewWidget(),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -269,7 +278,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     onTap: (){
                       Get.to(()=> const ProfileScreen());
                     },
-                    child: ProfileStatusCardWidget(profileController: profileController));
+                    child: AppMeasureSize(
+                      onChange: (size) {
+                        if (mounted && size.height != _statusCardHeight) setState(() => _statusCardHeight = size.height);
+                      },
+                      child: ProfileStatusCardWidget(profileController: profileController),
+                    ));
               }),
             ),
           ]),
