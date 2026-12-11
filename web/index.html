@@ -34,6 +34,19 @@
   <link rel="manifest" href="manifest.json">
 
   <script>
+    // Google Maps JavaScript API for the web map. The key is the one set in the admin panel:
+    // the app reads it from the config API and calls this once (see google_maps_loader_web.dart).
+    window.ebLoadGoogleMaps = function(key) {
+      if (window.google && window.google.maps) return;
+      if (document.getElementById('google-maps-js') || !key) return;
+      var s = document.createElement('script');
+      s.id = 'google-maps-js';
+      s.async = true;
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) + '&libraries=geometry';
+      document.head.appendChild(s);
+    };
+  </script>
+  <script>
     // The value below is injected by flutter build, do not touch.
     var serviceWorkerVersion = null;
   </script>

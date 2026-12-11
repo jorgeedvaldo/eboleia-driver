@@ -620,13 +620,16 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
   Future<void> updateToken() async {
     updateFcm = true;
     update();
-    Response? response =  await authServiceInterface.updateToken();
-    if(response?.statusCode == 200){
-      updateFcm = false;
-    }else{
-      updateFcm = false;
-      ApiChecker.checkApi(response!);
+    // Never throws: the login flow waits on this before it navigates.
+    try {
+      Response? response =  await authServiceInterface.updateToken();
+      if(response != null && response.statusCode != 200){
+        ApiChecker.checkApi(response);
+      }
+    } catch (e) {
+      debugPrint('FCM token update failed: $e');
     }
+    updateFcm = false;
     update();
   }
 

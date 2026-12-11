@@ -41,6 +41,10 @@ class FaceVerificationController extends GetxController implements GetxService{
 
 
   Future startLiveFeed() async {
+    if(cameras.isEmpty) {
+      // Not listed at start-up on the web (that would prompt for the camera on every visit).
+      try { cameras = await availableCameras(); } catch (e) { debugPrint('Cameras unavailable: $e'); }
+    }
     // Prefer the front camera; don't assume a second camera exists.
     final CameraDescription? camera = cameras.firstWhereOrNull(
       (CameraDescription c) => c.lensDirection == CameraLensDirection.front,

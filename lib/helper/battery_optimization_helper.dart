@@ -15,7 +15,7 @@ class BatteryOptimizationHelper {
 
   /// Shows the prompt at most once per install, and only if some restriction is still active.
   static Future<void> requestIfNeeded() async {
-    if (!GetPlatform.isAndroid || _isChecking) return;
+    if (kIsWeb || !GetPlatform.isAndroid || _isChecking) return;
 
     _isChecking = true;
     try {

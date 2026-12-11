@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
@@ -211,7 +212,7 @@ class HelpAndSupportController extends GetxController implements GetxService{
       await Permission.storage.request();
     }
 
-    if(GetPlatform.isIOS){
+    if(!kIsWeb && GetPlatform.isIOS){
       HttpClientResponse apiResponse = await helpAndSupportServiceInterface.downloadFile(url);
       if (apiResponse.statusCode == 200) {
         List<int> downloadData = [];

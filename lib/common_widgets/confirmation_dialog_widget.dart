@@ -15,8 +15,10 @@ class ConfirmationDialogWidget extends StatelessWidget {
   final bool fromOpenLocation;
   final bool loading;
   final Color? iconColor;
+  /// Label of the single button shown with [fromOpenLocation]; defaults to "open_setting".
+  final String? actionButtonText;
   const ConfirmationDialogWidget({super.key, required this.icon, this.title, required this.description, required this.onYesPressed,
-    this.isLogOut = false, this.onNoPressed,  this.fromOpenLocation= false, this.loading = false, this.iconColor});
+    this.isLogOut = false, this.onNoPressed,  this.fromOpenLocation= false, this.loading = false, this.iconColor, this.actionButtonText});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +48,7 @@ class ConfirmationDialogWidget extends StatelessWidget {
                   child: Text(description, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textAlign: TextAlign.center)),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                fromOpenLocation? ButtonWidget(buttonText: 'open_setting'.tr,
+                fromOpenLocation? ButtonWidget(buttonText: (actionButtonText ?? 'open_setting').tr,
                   onPressed: () =>  onYesPressed(),
                   radius: Dimensions.radiusSmall, height: 40):
 
