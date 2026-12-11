@@ -242,9 +242,9 @@ class ConfigModel {
       }
     }
     referralEarningStatus = json['referral_earning_status'] != null ? (json['referral_earning_status'].toString() == '1' || json['referral_earning_status'].toString() == 'true') : null;
-    androidAppMinimumVersion = json['app_minimum_version_for_android'].toDouble();
+    androidAppMinimumVersion = double.tryParse('${json['app_minimum_version_for_android']}');
     androidAppUrl = json['app_url_for_android'];
-    iosAppMinimumVersion = json['app_minimum_version_for_ios'].toDouble();
+    iosAppMinimumVersion = double.tryParse('${json['app_minimum_version_for_ios']}');
     iosAppUrl = json['app_url_for_ios'];
     isFirebaseOtpVerification = json['firebase_otp_verification'] != null ? (json['firebase_otp_verification'].toString() == '1' || json['firebase_otp_verification'].toString() == 'true') : null;
     isSmsGateway = json['sms_gateway'] != null ? (json['sms_gateway'].toString() == '1' || json['sms_gateway'].toString() == 'true') : null;
@@ -263,7 +263,8 @@ class ConfigModel {
     afterTripCompleteSafetyFeatureActiveStatus = json['after_trip_completed_safety_feature_active_status'] != null ? (json['after_trip_completed_safety_feature_active_status'].toString() == '1' || json['after_trip_completed_safety_feature_active_status'].toString() == 'true') : null;
     afterTripCompleteSafetyFeatureSetTime = json['after_trip_completed_safety_feature_set_time'] != null ? int.tryParse(json['after_trip_completed_safety_feature_set_time'].toString()) : null;
     safetyFeatureEmergencyGovtNumber = json['safety_feature_emergency_govt_number'];
-    fuelTypes = json['fuel_types'].cast<String>();
+    // A missing or null field must not stop the configuration from loading (app stuck on the splash).
+    fuelTypes = json['fuel_types'] is List ? List<String>.from(json['fuel_types'].map((e) => '$e')) : <String>[];
     fuelTypes?.insert(0,'select_fuel_type');
     otpConfirmationForTrip = json['otp_confirmation_for_trip'] != null ? (json['otp_confirmation_for_trip'].toString() == '1' || json['otp_confirmation_for_trip'].toString() == 'true') : null;
     cashInHandSetupStatus = json['cash_in_hand_setup_status'] != null ? (json['cash_in_hand_setup_status'].toString() == '1' || json['cash_in_hand_setup_status'].toString() == 'true') : null;

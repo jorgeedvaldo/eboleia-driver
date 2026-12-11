@@ -21,7 +21,6 @@ import 'package:ride_sharing_user_app/features/splash/controllers/splash_control
 import 'package:ride_sharing_user_app/helper/di_container.dart' as di;
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/localization/messages.dart';
-import 'package:ride_sharing_user_app/core/animations/splash_animation.dart';
 import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/theme/dark_theme.dart';
 import 'package:ride_sharing_user_app/theme/light_theme.dart';
@@ -40,7 +39,10 @@ Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   // Lets the location foreground service tell the app when it has saved a new location.
-  FlutterForegroundTask.initCommunicationPort();
+  // (Isolate ports do not exist on the web: the foreground service is Android/iOS only.)
+  if(!kIsWeb) {
+    FlutterForegroundTask.initCommunicationPort();
+  }
   if(GetPlatform.isAndroid) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(
@@ -50,29 +52,65 @@ Future<void> main() async {
         projectId: "drivevalley-fdb7f",
       ),
     );
+  } else if(kIsWeb) {
+    // Without web options initializeApp() can only fail, after downloading the Firebase JS SDK;
+    // when that download is blocked it never returns and the app stays on the splash. So the
+    // web starts without Firebase (no push / Firebase OTP) until [_webFirebaseOptions] is set.
+    if(_webFirebaseOptions != null) {
+      await _webSafe('Firebase', () => Firebase.initializeApp(options: _webFirebaseOptions));
+    }
   } else {
     await Firebase.initializeApp();
   }
 
-  cameras = await availableCameras();
+  if(kIsWeb) {
+    await _webSafe('Cameras', () async => cameras = await availableCameras());
+  } else {
+    cameras = await availableCameras();
+  }
 
   Map<String, Map<String, String>> languages = await di.init();
   // X-App-State on every API call + POST /api/user/app-state on lifecycle changes.
   AppStateHelper.init();
 
-  final RemoteMessage? remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
+  RemoteMessage? remoteMessage;
+  if(kIsWeb) {
+    await _webSafe('Notifications', () async {
+      remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
+      await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
+    });
+  } else {
+    remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
 
-  await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
+    await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
 
-  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+    FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+  }
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
-  await FlutterDownloader.initialize(debug: kDebugMode, ignoreSsl: false);
-  // Without a registered callback no progress/status reaches the screens' download port.
-  FlutterDownloader.registerCallback(downloaderCallback);
+  // flutter_downloader has no web implementation (downloads go through the browser there).
+  if(!kIsWeb) {
+    await FlutterDownloader.initialize(debug: kDebugMode, ignoreSsl: false);
+    // Without a registered callback no progress/status reaches the screens' download port.
+    FlutterDownloader.registerCallback(downloaderCallback);
+  }
 
 
   runApp(MyApp(languages: languages, notificationData: remoteMessage?.data));
+}
+
+/// Firebase options of the web app (Firebase console > Project settings > Your apps > Web).
+/// Null: the web build runs without Firebase.
+const FirebaseOptions? _webFirebaseOptions = null;
+
+/// Web start-up step that may fail or hang (plugin without a web implementation, a blocked
+/// script): log it and carry on after at most 10 s, so the app always starts.
+Future<void> _webSafe(String step, Future<void> Function() action) async {
+  try {
+    await action().timeout(const Duration(seconds: 10));
+  } catch (e) {
+    debugPrint('Web start-up: $step unavailable: $e');
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -97,10 +135,10 @@ class MyApp extends StatelessWidget {
       );
       return GetBuilder<LocalizationController>(builder: (localizeController) {
         return GetBuilder<SplashController>(builder: (configController) {
-          // On web the configuration is loaded before the app is built: show the brand splash meanwhile.
-          return (GetPlatform.isWeb && configController.config == null) ? const Directionality(
-            textDirection: TextDirection.ltr, child: SplashAnimation(),
-          ) : GetMaterialApp(
+          // Same start-up on every platform: SplashScreen shows the animated splash, loads the
+          // configuration and offers "retry" if it fails. (A web-only gate here waiting for the
+          // configuration never ended: SplashScreen, which loads it, was never built.)
+          return GetMaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
             navigatorKey: Get.key,
