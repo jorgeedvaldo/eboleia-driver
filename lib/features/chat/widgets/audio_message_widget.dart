@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
@@ -103,7 +104,7 @@ class _AudioMessageWidgetState extends State<AudioMessageWidget> {
     }
 
     try{
-      if(GetPlatform.isIOS){
+      if(!kIsWeb && GetPlatform.isIOS){
         final HttpClient client = HttpClient();
         final HttpClientResponse response = await client.getUrl(Uri.parse(widget.audioUrl)).then((HttpClientRequest request) => request.close());
         if(response.statusCode == 200){

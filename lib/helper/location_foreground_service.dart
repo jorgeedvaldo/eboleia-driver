@@ -35,6 +35,7 @@ class LocationForegroundService {
   }
 
   static void _sendAppState() {
+    if (kIsWeb) return;
     try {
       FlutterForegroundTask.sendDataToTask(_isAppForeground ? appForegroundMessage : appBackgroundMessage);
     } catch (_) {}
@@ -44,6 +45,7 @@ class LocationForegroundService {
   /// Needs `FlutterForegroundTask.initCommunicationPort()` in `main()`.
   static void listenForLocationUploads(VoidCallback onLocationUploaded) {
     _onLocationUploaded = onLocationUploaded;
+    if (kIsWeb) return;
     FlutterForegroundTask.removeTaskDataCallback(_onTaskData);
     FlutterForegroundTask.addTaskDataCallback(_onTaskData);
   }
@@ -54,16 +56,19 @@ class LocationForegroundService {
     }
   }
 
-  static Future<bool> get isRunning => FlutterForegroundTask.isRunningService;
+  /// The web has no foreground service: the app uploads the location itself while open.
+  static Future<bool> get isRunning async => !kIsWeb && await FlutterForegroundTask.isRunningService;
 
   /// Asks the service to upload its next fix right away (the driver left the drawn route), so the
   /// route refreshed after that upload is rebuilt from the driver's new position.
   static void requestUpload() {
+    if (kIsWeb) return;
     FlutterForegroundTask.sendDataToTask(driverOffRouteMessage);
   }
 
   /// Starts the service (no-op if it is already running). Returns whether it is running afterwards.
   static Future<bool> start({required String driverId}) async {
+    if (kIsWeb) return false;
     // The handler runs in another isolate and has no access to the controllers.
     await FlutterForegroundTask.saveData(key: AppConstants.locationServiceDriverId, value: driverId);
 
@@ -96,6 +101,7 @@ class LocationForegroundService {
   }
 
   static Future<void> stop() async {
+    if (kIsWeb) return;
     _heartbeatTimer?.cancel();
     _heartbeatTimer = null;
     await syncTripContext(null);
@@ -107,6 +113,7 @@ class LocationForegroundService {
   /// Saves the active trip (or clears it with `null`) so the service can continue the trip
   /// handling after the app is killed. Only writes when the value changed.
   static Future<void> syncTripContext(Map<String, dynamic>? tripContext) async {
+    if (kIsWeb) return;
     final String value = tripContext == null ? '' : jsonEncode(tripContext);
     if (value == _lastSyncedTripContext) return;
     _lastSyncedTripContext = value;

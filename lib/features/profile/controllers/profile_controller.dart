@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
@@ -494,7 +495,7 @@ class ProfileController extends GetxController implements GetxService{
   bool _isLocationServiceRunning = false;
 
   LocationSettings _locationSettings() {
-    if (GetPlatform.isAndroid) {
+    if (!kIsWeb && GetPlatform.isAndroid) {
       return AndroidSettings(distanceFilter: 5, intervalDuration: const Duration(seconds: 3));
     }
     return const LocationSettings(distanceFilter: 5);
@@ -511,7 +512,7 @@ class ProfileController extends GetxController implements GetxService{
   Future<void> _startLocationRecordWithPermission() async {
     LocationPermission permission = await Geolocator.checkPermission();
     if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever
-        || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
+        || ((kIsWeb || GetPlatform.isIOS) ? false : permission == LocationPermission.whileInUse)) {
       Get.dialog(ConfirmationDialogWidget(
         icon: Images.location,
         description: 'this_app_collects_location_data'.tr,
@@ -730,7 +731,7 @@ class ProfileController extends GetxController implements GetxService{
     LocationPermission permission = await Geolocator.requestPermission();
     permission = await Geolocator.checkPermission();
     if(permission == LocationPermission.denied
-        || (GetPlatform.isIOS ? false : permission == LocationPermission.whileInUse)) {
+        || ((kIsWeb || GetPlatform.isIOS) ? false : permission == LocationPermission.whileInUse)) {
       Get.dialog(ConfirmationDialogWidget(description: 'you_denied'.tr, onYesPressed: () async {
         Get.back();
         await Geolocator.requestPermission();

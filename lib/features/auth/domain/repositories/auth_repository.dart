@@ -137,21 +137,27 @@ class AuthRepository implements AuthRepositoryInterface {
   String? deviceToken;
   @override
   Future<Response?> updateToken() async {
-    if (GetPlatform.isIOS) {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
-      NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
-        alert: true, announcement: false, badge: true, carPlay: false,
-        criticalAlert: false, provisional: false, sound: true,
-      );
-      if(settings.authorizationStatus == AuthorizationStatus.authorized) {
+    // GetPlatform.isIOS is also true in Safari on an iPhone, where Firebase is not set up:
+    // the push calls must only run in the native app, or login never moves on.
+    try {
+      if (!kIsWeb && GetPlatform.isIOS) {
+        FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+        NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
+          alert: true, announcement: false, badge: true, carPlay: false,
+          criticalAlert: false, provisional: false, sound: true,
+        );
+        if(settings.authorizationStatus == AuthorizationStatus.authorized) {
+          deviceToken = await _saveDeviceToken();
+        }
+      }else {
         deviceToken = await _saveDeviceToken();
+        saveDeviceToken();
       }
-    }else {
-      deviceToken = await _saveDeviceToken();
-      saveDeviceToken();
-    }
-    if(!GetPlatform.isWeb){
-      FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
+      if(!kIsWeb){
+        FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
+      }
+    } catch (e) {
+      debugPrint('Push setup unavailable: $e');
     }
     return await apiClient.postData(AppConstants.fcmTokenUpdate, {"_method": "put", "fcm_token": deviceToken});
   }

@@ -43,7 +43,8 @@ Future<void> main() async {
   if(!kIsWeb) {
     FlutterForegroundTask.initCommunicationPort();
   }
-  if(GetPlatform.isAndroid) {
+  // GetPlatform.isAndroid is also true in a phone's browser: the web has its own branch.
+  if(!kIsWeb && GetPlatform.isAndroid) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(
         apiKey: "AIzaSyCFGqSEiWMItei_AFIUgdM53PWrvyGmjFY",
@@ -63,8 +64,10 @@ Future<void> main() async {
     await Firebase.initializeApp();
   }
 
+  // On the web, listing cameras makes the browser ask for camera access on every visit:
+  // face verification loads them when it opens instead.
   if(kIsWeb) {
-    await _webSafe('Cameras', () async => cameras = await availableCameras());
+    cameras = <CameraDescription>[];
   } else {
     cameras = await availableCameras();
   }

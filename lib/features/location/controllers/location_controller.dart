@@ -164,6 +164,10 @@ class LocationController extends GetxController implements GetxService {
 
   /// [requireAlways] = false is for one-shot fixes, where "While Using" is enough.
   Future<bool> checkPermission({bool requireAlways = true}) async {
+    if(kIsWeb) {
+      return _checkWebPermission();
+    }
+
     LocationPermission permission = await Geolocator.checkPermission();
 
     if(GetPlatform.isIOS) {
@@ -187,6 +191,34 @@ class LocationController extends GetxController implements GetxService {
       );
       return false;
     }
+  }
+
+  /// Browsers only grant "while using" (there is no "Allow all the time") and the app
+  /// cannot open the phone's settings, so the web asks the browser and accepts "while using".
+  Future<bool> _checkWebPermission() async {
+    LocationPermission permission = LocationPermission.denied;
+    try {
+      permission = await Geolocator.checkPermission();
+      if(permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+    } catch (e) {
+      debugPrint('Browser location permission unavailable: $e');
+    }
+    if(permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+      return true;
+    }
+    Get.dialog(
+      ConfirmationDialogWidget(
+        description: 'allow_location_in_browser'.tr,
+        fromOpenLocation: true,
+        actionButtonText: 'ok',
+        onYesPressed: () => Get.back(),
+        icon: Images.logo,
+      ),
+      barrierDismissible: false,
+    );
+    return false;
   }
 
   Future<LatLng?> getCurrentPosition() async {

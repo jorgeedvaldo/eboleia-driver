@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:ride_sharing_user_app/helper/web/google_maps_loader.dart';
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
@@ -34,6 +36,9 @@ class SplashController extends GetxController implements GetxService {
       loading = false;
       _config = ConfigModel.fromJson(response.body);
       Get.find<LocalizationController>().refreshStrings();
+      if(kIsWeb && (_config?.mapApiKey?.isNotEmpty ?? false)) {
+        loadGoogleMapsScript(_config!.mapApiKey!);
+      }
     }else {
       loading = false;
       ApiChecker.checkApi(response);
