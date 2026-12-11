@@ -3,9 +3,9 @@ import 'package:app_settings/app_settings.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/firebase_helper.dart';
 import 'package:ride_sharing_user_app/features/home/screens/home_screen.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:local_auth/local_auth.dart';
@@ -539,7 +539,7 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
         if(isSharedRide){
           services.add('shared_ride');
         }
-        String? deviceToken = await FirebaseMessaging.instance.getToken();
+        String? deviceToken = await FirebaseHelper.getDeviceToken();
         _isLoading = false;
         registerWithOtp(
           SignUpBody(
