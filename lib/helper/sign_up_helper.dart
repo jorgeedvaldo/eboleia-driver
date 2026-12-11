@@ -1,5 +1,5 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/firebase_helper.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/signup_body.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
@@ -22,7 +22,7 @@ class SignUpHelper {
     if(authController.isSharedRide){
       services.add('shared_ride');
     }
-    String? deviceToken = await FirebaseMessaging.instance.getToken();
+    String? deviceToken = await FirebaseHelper.getDeviceToken();
     SignUpBody signUpBody = SignUpBody(
         email: authController.emailController.text.trim(),
         address: authController.addressController.text.trim(),

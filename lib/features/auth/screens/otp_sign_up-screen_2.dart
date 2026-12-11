@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/firebase_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/text_field_widget.dart';
@@ -526,7 +526,7 @@ class OtpSignUpScreen2 extends StatelessWidget {
                     return;
                   }
 
-                  String? deviceToken = await FirebaseMessaging.instance.getToken();
+                  String? deviceToken = await FirebaseHelper.getDeviceToken();
                   SignUpBody signUpBody = SignUpBody(
                     fName: authController.fNameController.text.trim(),
                     lName: authController.lNameController.text.trim(),
