@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,28 +18,36 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A ride sharing Flutter project.">
+  <meta name="description" content="eBoleia Motorista — a aplicação dos motoristas eBoleia: viagens, entregas e ganhos.">
+  <meta name="theme-color" content="#FF7900">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ride_sharing_user_app">
+  <meta name="apple-mobile-web-app-title" content="eBoleia Motorista">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>ride_sharing_user_app</title>
+  <title>eBoleia Motorista</title>
   <link rel="manifest" href="manifest.json">
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "874139247" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */;
+    const serviceWorkerVersion = "2602306639" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */;
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
+  <style>
+    /* Brand background while Flutter loads, so there is no white flash before the animated splash. */
+    html, body { margin: 0; height: 100%; background: #FF7900; }
+    #boot-splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #boot-splash img { width: min(60vw, 320px); height: auto; }
+  </style>
 </head>
 <body>
+  <div id="boot-splash" aria-label="eBoleia Motorista"><img src="logo.png" alt="eBoleia Motorista"></div>
   <script>
     window.addEventListener('load', function(ev) {
       // Download main.dart.js
@@ -52,6 +60,10 @@
       }).then(function(appRunner) {
         return appRunner.runApp();
       });
+    });
+    window.addEventListener('flutter-first-frame', function() {
+      var boot = document.getElementById('boot-splash');
+      if (boot) boot.remove();
     });
   </script>
 </body>
