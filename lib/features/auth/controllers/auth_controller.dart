@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:app_settings/app_settings.dart';
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,7 +84,7 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
   List<XFile> identityImages = [];
   List<MultipartBody> multipartList = [];
   List<MultipartDocument> otherDocuments = [];
-  String countryDialCode = '+880';
+  String countryDialCode = AppConstants.defaultDialCode;
   bool isParcelShare = true;
   bool isRegularRide = true;
   bool isSharedRide = true;
@@ -796,7 +795,7 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
         _additionalFieldControllers[field.id] = TextEditingController();
         _additionalFieldFocusNodes[field.id] = FocusNode();
         if (field.fieldType == AdditionalFieldType.phone) {
-          _additionalFieldPhoneCountryCodes[field.id] = CountryCode.fromCountryCode(Get.find<SplashController>().config!.countryCode!).dialCode ?? '+880';
+          _additionalFieldPhoneCountryCodes[field.id] = AppConstants.defaultDialCode;
         }
       }
     }

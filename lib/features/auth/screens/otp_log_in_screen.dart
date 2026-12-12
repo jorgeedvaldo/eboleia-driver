@@ -1,3 +1,4 @@
+import 'package:ride_sharing_user_app/util/app_constants.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -33,7 +34,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   void initState() {
     super.initState();
 
-    Get.find<AuthController>().countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().config!.countryCode!).dialCode!;
+    Get.find<AuthController>().countryDialCode = AppConstants.defaultDialCode;
   }
 
   @override

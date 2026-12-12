@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/wallet/widgets/cash_in_hand_warning_widget.dart';
 import 'package:ride_sharing_user_app/features/wallet/widgets/history_list_widget.dart';
 import 'package:ride_sharing_user_app/features/wallet/widgets/transaction_card_button_widget.dart';
-import 'package:ride_sharing_user_app/helper/responsive_helper.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -70,9 +69,44 @@ class _WalletScreenState extends State<WalletScreen> with SingleTickerProviderSt
                 pinned: true,
                 elevation: 0,
                 centerTitle: false,
-                toolbarHeight: 80,
+                toolbarHeight: kToolbarHeight,
                 automaticallyImplyLeading: false,
-                backgroundColor: Theme.of(context).highlightColor,
+                // The wallet type chips are part of the pinned header, so the content scrolls
+                // under the whole header instead of under chips floating over it.
+                bottom: PreferredSize(
+                  preferredSize: Size.fromHeight(Dimensions.scaled(Get.find<LocalizationController>().isLtr ? 45 : 50) + Dimensions.paddingSizeSmall * 2),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                    child: GetBuilder<WalletController>(builder: (walletController) {
+                        return Padding(padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeSmall),
+                          child: SizedBox(
+                            height: Dimensions.scaled(Get.find<LocalizationController>().isLtr ? 45 : 50),
+                            width: Get.width-Dimensions.paddingSizeDefault,
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              padding: EdgeInsets.zero,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: walletController.walletTypeList.length,
+                              itemBuilder: (context, index){
+                                return SizedBox(width: 180,
+                                  child: TypeButtonWidget(
+                                    index: index,
+                                    name: walletController.walletTypeList[index],
+                                    selectedIndex: walletController.walletTypeIndex,
+                                    onTap: ()=>
+                                    walletController.walletTypeIndex == index ? null :
+                                    walletController.setWalletTypeIndex(index,isUpdate: true),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        );
+                      }),
+                  ),
+                ),
+                backgroundColor: Theme.of(context).cardColor,
+                surfaceTintColor: Colors.transparent,
                 flexibleSpace:
                 GetBuilder<WalletController>(builder: (walletController) {
                   return AppBarWidget(
@@ -87,7 +121,7 @@ class _WalletScreenState extends State<WalletScreen> with SingleTickerProviderSt
 
             SliverToBoxAdapter(child: GetBuilder<WalletController>(builder: (walletController) {
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                SizedBox(height: Get.height * 0.05),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 walletController.walletTypeIndex != 2 ?
                 const WalletMoneyAmountWidget() :
@@ -135,34 +169,6 @@ class _WalletScreenState extends State<WalletScreen> with SingleTickerProviderSt
           CashInHandWarningWidget() : const SizedBox();
         }),
 
-        Positioned(top: Get.height * (GetPlatform.isIOS ? ResponsiveHelper.isTab ? 0.08 : 0.13 :  0.10),
-          child: GetBuilder<WalletController>(builder: (walletController) {
-            return Padding(padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeSmall),
-              child: SizedBox(
-                height: Dimensions.scaled(Get.find<LocalizationController>().isLtr ? 45 : 50),
-                width: Get.width-Dimensions.paddingSizeDefault,
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: walletController.walletTypeList.length,
-                  itemBuilder: (context, index){
-                    return SizedBox(width: 180,
-                      child: TypeButtonWidget(
-                        index: index,
-                        name: walletController.walletTypeList[index],
-                        selectedIndex: walletController.walletTypeIndex,
-                        onTap: ()=>
-                        walletController.walletTypeIndex == index ? null :
-                        walletController.setWalletTypeIndex(index,isUpdate: true),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            );
-          }),
-        ),
       ]),
     );
   }

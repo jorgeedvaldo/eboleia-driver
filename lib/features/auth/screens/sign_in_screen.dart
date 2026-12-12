@@ -48,8 +48,8 @@ class _SignInScreenState extends State<SignInScreen> {
     }
     if(Get.find<AuthController>().getLoginCountryCode().isNotEmpty){
       Get.find<AuthController>().countryDialCode = Get.find<AuthController>().getLoginCountryCode();
-    }else if(Get.find<SplashController>().config!.countryCode != null){
-      Get.find<AuthController>().countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().config!.countryCode!).dialCode!;
+    }else{
+      Get.find<AuthController>().countryDialCode = AppConstants.defaultDialCode;
     }
     super.initState();
   }
