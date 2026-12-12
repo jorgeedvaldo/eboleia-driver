@@ -1,3 +1,4 @@
+import 'package:ride_sharing_user_app/util/app_constants.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/additional_field_model.dart';
 
 class ConfigModel {
@@ -177,9 +178,9 @@ class ConfigModel {
     logo = json['logo'];
     bidOnFare = json['bid_on_fare'] != null ? (json['bid_on_fare'].toString() == '1' || json['bid_on_fare'].toString() == 'true') : null;
     if(json['country_code'] != null && json['country_code'] != ""){
-      countryCode = json['country_code']??'BD';
+      countryCode = json['country_code']??AppConstants.defaultCountryCode;
     }else{
-      countryCode = 'BD';
+      countryCode = AppConstants.defaultCountryCode;
     }
     businessAddress = json['business_address'];
     businessContactPhone = json['business_contact_phone'];

@@ -1,5 +1,4 @@
 import 'package:ride_sharing_user_app/features/home/widgets/home_earnings_summary_widget.dart';
-import 'package:ride_sharing_user_app/core/widgets/app_measure_size.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -44,9 +43,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  /// Height of the floating profile/availability card, so the content starts below it.
-  double _statusCardHeight = 0;
-
   /// When the Home data was last fully loaded. Static so it survives the
   /// HomeScreen re-mounts caused by Get.offAll(DashboardScreen).
   static DateTime? _lastLoadedAt;
@@ -175,23 +171,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           body: Stack(children: [
             CustomScrollView(
                 slivers: [
+                  // Only the app bar is pinned: the status card scrolls with the content, so the
+                  // content can no longer slide underneath it.
                   SliverPersistentHeader(pinned: true, delegate: SliverDelegate(
-                  height: GetPlatform.isIOS ? 150 : 120,
-                  child: Column(children: [
-                    AppBarWidget(
-                      title: 'dashboard'.tr, showBackButton: false,
-                      onTap: (){
-                        Get.find<ProfileController>().toggleDrawer();
-                      },
-                    ),
-                  ])
+                  height: MediaQuery.paddingOf(context).top + kToolbarHeight,
+                  child: AppBarWidget(
+                    title: 'dashboard'.tr, showBackButton: false,
+                    onTap: (){
+                      Get.find<ProfileController>().toggleDrawer();
+                    },
+                  ),
                   )),
 
                   SliverToBoxAdapter(child: GetBuilder<ProfileController>(builder: (profileController) {
                     return profileController.profileInfo != null ?
                     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      // The floating status card overlaps the header by 30 px; keep the content below it.
-                      SizedBox(height: _statusCardHeight > 0 ? _statusCardHeight - 30 + Dimensions.paddingSizeDefault : 60.0),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      GestureDetector(
+                        onTap: () => Get.to(()=> const ProfileScreen()),
+                        child: ProfileStatusCardWidget(profileController: profileController),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       if((profileController.profileInfo?.isPaused ?? false) && profileController.profileInfo?.pausedReason != 'face_verification' && profileController.profileInfo?.pausedReason != 'cash_in_hand_limit')...[
                         const AccountPausedWarningWidget(),
@@ -271,21 +271,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ((profileController.profileInfo?.isPaused ?? false) && (profileController.profileInfo?.pausedReason == 'face_verification')) ?
               HomeFaceVerificationWarningWidget() : const SizedBox();
             }),
-
-            Positioned(top: GetPlatform.isIOS ? 120 : 90, left: 0, right: 0,
-              child: GetBuilder<ProfileController>(builder: (profileController) {
-                return GestureDetector(
-                    onTap: (){
-                      Get.to(()=> const ProfileScreen());
-                    },
-                    child: AppMeasureSize(
-                      onChange: (size) {
-                        if (mounted && size.height != _statusCardHeight) setState(() => _statusCardHeight = size.height);
-                      },
-                      child: ProfileStatusCardWidget(profileController: profileController),
-                    ));
-              }),
-            ),
           ]),
 
           floatingActionButton: GetBuilder<RideController>(builder: (rideController) {

@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
@@ -900,7 +899,7 @@ class ProfileController extends GetxController implements GetxService{
        _additionalFieldControllers[field.id] = TextEditingController();
 
        if (field.fieldType == AdditionalFieldType.phone) {
-         _additionalFieldPhoneCountryCodes[field.id] = CountryCode.fromCountryCode(Get.find<SplashController>().config!.countryCode!).dialCode ?? '+880';
+         _additionalFieldPhoneCountryCodes[field.id] = AppConstants.defaultDialCode;
        }
 
        profileInfo?.additionalData?.forEach((additionData){

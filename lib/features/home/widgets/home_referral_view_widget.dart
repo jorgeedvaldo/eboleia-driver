@@ -42,15 +42,16 @@ class HomeReferralViewWidget extends StatelessWidget {
                     }
                   });
                   },
+                  // Sized by its label: "Convidar amigos" did not fit the old fixed 100 x 25 box.
                   child: Container(
-                    height: 25,width: 100,
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 6),
                     decoration: BoxDecoration(
                         color: Theme.of(context).primaryColor,
                         borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtremeLarge)
                     ),
-                    child: Center(child: Text('invite_friends'.tr,
+                    child: Text('invite_friends'.tr, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                       style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
-                    )),
+                    ),
                   ),
                 );
             })

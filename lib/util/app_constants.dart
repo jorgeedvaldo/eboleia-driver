@@ -7,6 +7,10 @@ class AppConstants {
   static const String baseUrl = 'https://eboleia.com/app';
   static const String polylineMapKey = 'YOUR_MAP_KEY_HERE';
   static const double appVersion = 3.5;    /// Flutter SDK 3.50.1
+  /// Phone fields start with Angola (+244). The admin panel's country code is not used for
+  /// this default: drivers sign up and log in with Angolan numbers.
+  static const String defaultCountryCode = 'AO';
+  static const String defaultDialCode = '+244';
   static const String configUri = '/api/driver/configuration';
   static const String registration = '/api/driver/auth/registration';
   static const String loginUri = '/api/driver/auth/login';
