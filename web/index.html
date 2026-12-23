@@ -33,9 +33,12 @@
   <title>eBoleia Motorista</title>
   <link rel="manifest" href="manifest.json">
 
+  <!-- Google Maps JavaScript API, loaded before the app so the map widget always finds it.
+       Restrict this key in Google Cloud to the site's domain (HTTP referrers). -->
+  <script id="google-maps-js" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDEJBeh5R3oiTJz3YRfz5vUtPKIdZJLOjU&libraries=geometry"></script>
   <script>
-    // Google Maps JavaScript API for the web map. The key is the one set in the admin panel:
-    // the app reads it from the config API and calls this once (see google_maps_loader_web.dart).
+    // Fallback: if the script above is removed, the app loads the Maps API with map_api_key
+    // from the config API, when the server sends one (see google_maps_loader_web.dart).
     window.ebLoadGoogleMaps = function(key) {
       if (window.google && window.google.maps) return;
       if (document.getElementById('google-maps-js') || !key) return;

@@ -5,7 +5,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 class AppConstants {
   static const String appName = 'eBoleia Motorista';
   static const String baseUrl = 'https://eboleia.com/app';
-  static const String polylineMapKey = 'YOUR_MAP_KEY_HERE';
+  static const String polylineMapKey = 'AIzaSyDEJBeh5R3oiTJz3YRfz5vUtPKIdZJLOjU';
   static const double appVersion = 3.5;    /// Flutter SDK 3.50.1
   /// Phone fields start with Angola (+244). The admin panel's country code is not used for
   /// this default: drivers sign up and log in with Angolan numbers.

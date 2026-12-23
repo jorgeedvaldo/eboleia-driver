@@ -37,7 +37,7 @@
        android:allowBackup="false"
        android:usesCleartextTraffic="false"
        android:fullBackupOnly="false">
-       <meta-data android:name="com.google.android.geo.API_KEY" android:value="YOUR_MAP_KEY_HERE" />
+       <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyDEJBeh5R3oiTJz3YRfz5vUtPKIdZJLOjU" />
        <meta-data android:name="com.google.android.gms.version"
            android:value="@integer/google_play_services_version" />
        <!-- Necessary for apps that target Android 9.0 or higher -->
