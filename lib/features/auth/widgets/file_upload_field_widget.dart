@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:ride_sharing_user_app/helper/picked_image_helper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
@@ -183,8 +183,8 @@ class _ImagePreview extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: _borderRadius,
-            child: Image.file(
-              File(file.path),
+            child: Image(
+              image: PickedImageHelper.provider(file),
               width: previewWidth,
               height: previewHeight,
               fit: BoxFit.cover,

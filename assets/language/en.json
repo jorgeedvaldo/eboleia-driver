@@ -1117,5 +1117,8 @@
   "online_receiving_trips_hint": "You are available to receive trip requests.",
   "offline_go_online_hint": "Turn on to start receiving trip requests.",
   "avg_rating": "Rating",
-  "allow_location_in_browser": "Location access is blocked for this site. Allow location in your browser settings (on iPhone: Settings > Safari > Location, or the “aA” menu > Website Settings), then try again."
+  "allow_location_in_browser": "Location access is blocked for this site. Allow location in your browser settings (on iPhone: Settings > Safari > Location, or the “aA” menu > Website Settings), then try again.",
+  "could_not_read_selected_file": "Could not read the selected file:",
+  "upload_timed_out": "The upload took too long. Check your connection and try again.",
+  "request_failed_unexpected": "The request could not be completed"
 }
