@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:ride_sharing_user_app/helper/picked_image_helper.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -76,7 +76,7 @@ class OtpSignUpScreen2 extends StatelessWidget {
                         )
                             : CircleAvatar(
                           radius: 40,
-                          backgroundImage: FileImage(File(authController.pickedProfileFile!.path)),
+                          backgroundImage: PickedImageHelper.provider(authController.pickedProfileFile!),
                         ),
                         PositionedDirectional(
                           end: 0,
@@ -268,8 +268,8 @@ class OtpSignUpScreen2 extends StatelessWidget {
                                     borderRadius: const BorderRadius.all(
                                       Radius.circular(Dimensions.paddingSizeExtraSmall),
                                     ),
-                                    child: Image.file(
-                                      File(authController.identityImages[index].path),
+                                    child: Image(
+                                      image: PickedImageHelper.provider(authController.identityImages[index]),
                                       width: MediaQuery.of(context).size.width,
                                       height: MediaQuery.of(context).size.width / 4.3,
                                       fit: BoxFit.cover,

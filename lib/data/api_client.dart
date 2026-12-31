@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -13,6 +14,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:mime/mime.dart';
 
 
 import 'package:path/path.dart';
@@ -20,9 +23,10 @@ import 'package:path/path.dart';
 class ApiClient extends GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
-  static final String noInternetMessage = 'connection_to_api_server_failed'.tr;
+  static String get noInternetMessage => 'connection_to_api_server_failed'.tr;
   final int timeoutInSeconds = 30;
-  final int multipartTimeoutInSeconds = 60;
+  /// Uploads carry photos and documents of up to 50 MB: give slow mobile networks time.
+  final int multipartTimeoutInSeconds = 180;
   /// Shared client so connections (and TLS sessions) are kept alive across requests.
   final http.Client _client = http.Client();
 
@@ -148,26 +152,15 @@ class ApiClient extends GetxService {
       http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
       request.headers.addAll(_withAppState(headers));
 
-      if(logo != null){
-        if(logo.file != null) {
-          Uint8List list = await logo.file!.readAsBytes();
-          final bool isJpeg = list.length > 2 && list[0] == 0xFF && list[1] == 0xD8;
-          request.files.add(http.MultipartFile.fromBytes(
-            logo.key, list,
-            filename: '${DateTime.now().toString()}.${isJpeg ? 'jpg' : 'png'}',
-          ));
-        }
+      // Every file is read through XFile (bytes + name), which works on Android, iOS and the
+      // web; dart:io File(path) does not exist in a browser.
+      if(logo != null && logo.file != null){
+        request.files.add(await _filePart(logo.key, logo.file!));
       }
 
-      if(multipartBody.isNotEmpty){
-        for(MultipartBody multipart in multipartBody) {
-          if(multipart.file != null) {
-            Uint8List list = await multipart.file!.readAsBytes();
-            request.files.add(http.MultipartFile.fromBytes(
-              multipart.key, list,
-              filename: multipart.file?.path.split('/').last,
-            ));
-          }
+      for(MultipartBody multipart in multipartBody) {
+        if(multipart.file != null) {
+          request.files.add(await _filePart(multipart.key, multipart.file!));
         }
       }
 
@@ -175,22 +168,17 @@ class ApiClient extends GetxService {
         request.fields.addAll(additionalData);
       }
 
-      if(otherFile.isNotEmpty){
-        for(MultipartDocument file in otherFile){
-          File aaa = File(file.file!.path);
-          Uint8List list0 = await aaa.readAsBytes();
-          var part = http.MultipartFile.fromBytes('other_documents[]', list0, filename: basename(aaa.path));
-          request.files.add(part);
+      for(MultipartDocument file in otherFile){
+        if(file.file != null) {
+          request.files.add(await _filePart('other_documents[]', file.file!));
         }
       }
-
-
 
       request.fields.addAll(body);
       http.Response response = await _sendMultipart(request);
       return await handleResponse(response, uri);
-    } catch (e) {
-      return Response(statusCode: 1, statusText: noInternetMessage);
+    } catch (e, stackTrace) {
+      return _multipartFailure(e, stackTrace, uri);
     } finally {
       // Again after the call (also done before it): a write may change a trip Home shows.
       TripDataFreshness.invalidateForRequest(uri);
@@ -226,8 +214,8 @@ class ApiClient extends GetxService {
       request.fields.addAll(body);
       http.Response response = await _sendMultipart(request);
       return await handleResponse(response, uri);
-    } catch (e) {
-      return Response(statusCode: 1, statusText: noInternetMessage);
+    } catch (e, stackTrace) {
+      return _multipartFailure(e, stackTrace, uri);
     } finally {
       // Again after the call (also done before it): a write may change a trip Home shows.
       TripDataFreshness.invalidateForRequest(uri);
@@ -272,12 +260,51 @@ class ApiClient extends GetxService {
       request.fields.addAll(body);
       http.Response response = await _sendMultipart(request);
       return await handleResponse(response, uri);
-    } catch (e) {
-      return Response(statusCode: 1, statusText: noInternetMessage);
+    } catch (e, stackTrace) {
+      return _multipartFailure(e, stackTrace, uri);
     } finally {
       // Again after the call (also done before it): a write may change a trip Home shows.
       TripDataFreshness.invalidateForRequest(uri);
     }
+  }
+
+  /// A multipart part from a picked file, with its original name and MIME type. A name without
+  /// an extension (e.g. a web blob) gets one from the file's content.
+  Future<http.MultipartFile> _filePart(String field, XFile file) async {
+    final Uint8List bytes;
+    try {
+      bytes = await file.readAsBytes();
+    } catch (e, stackTrace) {
+      throw FileReadException(file.name, e, stackTrace);
+    }
+    final List<int> header = bytes.length > 32 ? bytes.sublist(0, 32) : bytes;
+    String name = file.name.isNotEmpty ? basename(file.name) : basename(file.path);
+    String? mimeType = lookupMimeType(name, headerBytes: header) ?? file.mimeType;
+    if(extension(name).isEmpty) {
+      mimeType = lookupMimeType('', headerBytes: header) ?? mimeType;
+      final String? ext = mimeType != null ? extensionFromMime(mimeType) : null;
+      name = '${DateTime.now().millisecondsSinceEpoch}${ext != null ? '.$ext' : ''}';
+    }
+    return http.MultipartFile.fromBytes(
+      field, bytes, filename: name,
+      contentType: mimeType != null ? MediaType.parse(mimeType) : null,
+    );
+  }
+
+  /// Tells apart a file that could not be read, a timeout and a real connection failure,
+  /// instead of reporting every error as "no internet". The error is always logged.
+  Response _multipartFailure(Object error, StackTrace stackTrace, String? uri) {
+    debugPrint('====> Multipart request $uri failed: $error\n$stackTrace');
+    if(error is FileReadException) {
+      return Response(statusCode: 1, statusText: '${'could_not_read_selected_file'.tr} ${error.fileName}');
+    }
+    if(error is TimeoutException) {
+      return Response(statusCode: 1, statusText: 'upload_timed_out'.tr);
+    }
+    if(error is http.ClientException || error is SocketException) {
+      return Response(statusCode: 1, statusText: noInternetMessage);
+    }
+    return Response(statusCode: 1, statusText: '${'request_failed_unexpected'.tr} ($error)');
   }
 
   /// Sends a multipart request over the shared client with a timeout so
@@ -374,6 +401,17 @@ class MultipartBody {
   String key;
   XFile? file;
   MultipartBody(this.key, this.file);
+}
+
+/// A picked file whose bytes could not be read (moved, deleted, permission revoked...).
+class FileReadException implements Exception {
+  final String fileName;
+  final Object error;
+  final StackTrace stackTrace;
+  FileReadException(this.fileName, this.error, this.stackTrace);
+
+  @override
+  String toString() => 'FileReadException($fileName): $error';
 }
 
 class MultipartDocument {

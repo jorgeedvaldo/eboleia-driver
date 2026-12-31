@@ -160,13 +160,16 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
   }
 
   void pickImage(bool isBack, bool isProfile) async {
-       if(isProfile){
-        _pickedProfileFile = (await FileValidationHelper.validateAndPickImage(source: ImageSource.gallery))!;
-      } else{
-         identityImage = (await FileValidationHelper.validateAndPickImage(source: ImageSource.gallery))!;
-         identityImages.add(identityImage);
-         multipartList.add(MultipartBody('identity_images[]', identityImage));
-      }
+    // null: the picker was cancelled or the image was rejected (the helper showed why).
+    final XFile? picked = await FileValidationHelper.validateAndPickImage(source: ImageSource.gallery);
+    if(picked == null) return;
+    if(isProfile){
+      _pickedProfileFile = picked;
+    } else{
+      identityImage = picked;
+      identityImages.add(picked);
+      multipartList.add(MultipartBody('identity_images[]', picked));
+    }
     update();
   }
 
@@ -183,7 +186,12 @@ class AuthController extends GetxController with WidgetsBindingObserver implemen
     );
     if (pickedFile != null) {
       final XFile xFile = pickedFile.xFile;
-      if(await FileValidationHelper.validateDocumentFileSizeAsync(file: xFile)){
+      // The browser's file filter can be bypassed ("All files"), so check the type here too.
+      final String name = xFile.name.isNotEmpty ? xFile.name : pickedFile.name;
+      final String fileExtension = name.contains('.') ? name.split('.').last.toLowerCase() : '';
+      if(!AppConstants.registrationAllowExtensions.contains(fileExtension)) {
+        showCustomSnackBar('${'invalid_file_type'.tr}: ${AppConstants.registrationAllowExtensions.join(', ')}');
+      } else if(await FileValidationHelper.validateDocumentFileSizeAsync(file: xFile)){
         otherDocuments.add(MultipartDocument('upload_documents[]', xFile));
       }
     }

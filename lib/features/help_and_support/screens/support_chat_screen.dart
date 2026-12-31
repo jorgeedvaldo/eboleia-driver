@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'package:ride_sharing_user_app/helper/picked_image_helper.dart';
+import 'package:ride_sharing_user_app/helper/file_validation_helper.dart';
 import 'dart:isolate';
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +11,6 @@ import 'package:ride_sharing_user_app/features/help_and_support/controllers/help
 import 'package:ride_sharing_user_app/features/help_and_support/widgets/admin_conversation_bubble_widget.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/splash_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
-import 'package:ride_sharing_user_app/helper/image_file_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/helper/download_callback_helper.dart';
 import 'package:get/get.dart';
@@ -136,8 +136,8 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                 child: SizedBox(
                                   height: 70, width: 70  ,
-                                  child: Image.file(
-                                    File(helpAndSupportController.pickedImageFile![index].path),
+                                  child: Image(
+                                    image: PickedImageHelper.provider(helpAndSupportController.pickedImageFile![index]),
                                     fit: BoxFit.cover,
                                   ),
                                 ),
@@ -184,9 +184,13 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                                   )
                                 ]),
 
-                                Text(
-                                  ImageFileHelper.calculateFileSize(helpAndSupportController.documents[index].file!.path),
-                                  style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.5),fontSize: Dimensions.fontSizeExtraSmall),
+                                // XFile.length() works on the web too (dart:io File does not exist there).
+                                FutureBuilder<int>(
+                                  future: helpAndSupportController.documents[index].file!.length(),
+                                  builder: (context, snapshot) => Text(
+                                    snapshot.hasData ? FileValidationHelper.formatFileSize(snapshot.data!) : '',
+                                    style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.5),fontSize: Dimensions.fontSizeExtraSmall),
+                                  ),
                                 )
                               ]),
 

@@ -1117,5 +1117,8 @@
   "online_receiving_trips_hint": "Está disponível para receber pedidos de viagem.",
   "offline_go_online_hint": "Active para começar a receber pedidos de viagem.",
   "avg_rating": "Classificação",
-  "allow_location_in_browser": "O acesso à localização está bloqueado para este site. Permita a localização nas definições do navegador (no iPhone: Definições > Safari > Localização, ou menu «aA» > Definições do site) e tente novamente."
+  "allow_location_in_browser": "O acesso à localização está bloqueado para este site. Permita a localização nas definições do navegador (no iPhone: Definições > Safari > Localização, ou menu «aA» > Definições do site) e tente novamente.",
+  "could_not_read_selected_file": "Não foi possível ler o ficheiro seleccionado:",
+  "upload_timed_out": "O envio demorou demasiado tempo. Verifique a ligação e tente novamente.",
+  "request_failed_unexpected": "Não foi possível concluir o pedido"
 }
