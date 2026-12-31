@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/trip_data_freshness.dart';
@@ -43,6 +45,12 @@ class _MapScreenState extends State<MapScreen> {
   static int _mountedCount = 0;
   GoogleMapController? _mapController;
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey<ExpandableBottomSheetState>();
+  /// GPS fixes while the map is open, so the driver's pin follows them without the
+  /// "my location" button (the web has no foreground service to move it).
+  StreamSubscription<Position>? _positionSubscription;
+  bool _centeredOnDriver = false;
+  LatLng? _lastDriverFix;
+
   @override
   void initState() {
     super.initState();
@@ -53,6 +61,54 @@ class _MapScreenState extends State<MapScreen> {
     Get.find<RiderMapController>().clearDrawnRouteHash();
     Get.find<TripController>().loadCancellationReasonsIfNeeded();
     _findingCurrentRoute();
+    _followDriverPosition();
+  }
+
+  /// Only when location is already allowed: opening the map never shows a permission prompt.
+  Future<void> _followDriverPosition() async {
+    try {
+      final LocationPermission permission = await Geolocator.checkPermission();
+      if(!mounted || (permission != LocationPermission.always && permission != LocationPermission.whileInUse)) return;
+      _positionSubscription = Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 5),
+      ).listen(_onDriverPosition, onError: (Object e) => debugPrint('Map position stream: $e'));
+    } catch (e) {
+      debugPrint('Map position stream unavailable: $e');
+    }
+  }
+
+  Future<void> _onDriverPosition(Position position) async {
+    final RiderMapController riderMapController = Get.find<RiderMapController>();
+    // During a trip the pin follows the route returned after each location upload.
+    if(riderMapController.currentRideState != RideState.initial) return;
+    final LatLng latLng = LatLng(position.latitude, position.longitude);
+    _lastDriverFix = latLng;
+    riderMapController.updateMarkerAndCircle(latLng);
+
+    final GoogleMapController? controller = _mapController;
+    if(controller == null) return;
+    try {
+      if(!_centeredOnDriver) {
+        // First fix: the camera starts on a default position until then.
+        _centeredOnDriver = true;
+        await controller.moveCamera(CameraUpdate.newLatLngZoom(latLng, 16));
+      }else {
+        // Keep the driver well inside the view (not behind the side buttons), without
+        // pulling the map back on every fix while it is being explored.
+        final LatLngBounds visible = await controller.getVisibleRegion();
+        final double latMargin = (visible.northeast.latitude - visible.southwest.latitude) * 0.25;
+        final double lngMargin = (visible.northeast.longitude - visible.southwest.longitude) * 0.25;
+        final LatLngBounds inner = LatLngBounds(
+          southwest: LatLng(visible.southwest.latitude + latMargin, visible.southwest.longitude + lngMargin),
+          northeast: LatLng(visible.northeast.latitude - latMargin, visible.northeast.longitude - lngMargin),
+        );
+        if(!inner.contains(latLng)) {
+          await controller.animateCamera(CameraUpdate.newLatLng(latLng));
+        }
+      }
+    } catch (_) {
+      // The map was disposed between two fixes.
+    }
   }
 
   void _findingCurrentRoute(){
@@ -64,6 +120,7 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   void dispose() {
+    _positionSubscription?.cancel();
     _mountedCount--;
     TripDataFreshness.invalidate();
     Get.find<RiderMapController>().clearDrawnRouteHash();
@@ -214,6 +271,12 @@ class _MapScreenState extends State<MapScreen> {
           onMapCreated: (GoogleMapController controller) async {
             _mapController = controller;
             riderMapController.setMapController(controller);
+            // A fix that arrived before the map was ready (a parked driver may send no other).
+            final LatLng? fix = _lastDriverFix;
+            if(!_centeredOnDriver && fix != null && riderMapController.currentRideState == RideState.initial) {
+              _centeredOnDriver = true;
+              controller.moveCamera(CameraUpdate.newLatLngZoom(fix, 16));
+            }
             if(riderMapController.currentRideState.name != 'initial'){
               // During an active trip draw only the live route from get-routes (pins come from setMarkersInitialPosition).
               if(riderMapController.currentRideState == RideState.accepted
